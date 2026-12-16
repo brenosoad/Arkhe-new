@@ -149,12 +149,12 @@ h1, h2, h3, h4 { font-family: var(--font); line-height: 1.1; letter-spacing: -.0
   min-height: 100svh;
   padding: 150px 0 205px;
   display: flex; align-items: center;
-  background: radial-gradient(120% 90% at 85% 10%, #0F2547 0%, var(--bg) 60%);
+  background: #010B1E;
   color: #fff;
 }
 /* estrelas */
 #hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -2; opacity: .6;
+  content: ""; position: absolute; inset: 0; z-index: -2; opacity: 0;
   background-image:
     radial-gradient(1px 1px at 20px 30px, #fff 50%, transparent 51%),
     radial-gradient(1px 1px at 96px 148px, rgba(255, 255, 255, .7) 50%, transparent 51%),
@@ -178,12 +178,10 @@ h1, h2, h3, h4 { font-family: var(--font); line-height: 1.1; letter-spacing: -.0
 .hero-bg-grid {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(46% 50% at 78% 42%, rgba(42, 129, 162, .38), transparent 70%),
-    radial-gradient(34% 38% at 12% 85%, rgba(255, 122, 0, .16), transparent 70%),
-    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 64px 64px;
-  -webkit-mask-image: radial-gradient(90% 80% at 60% 40%, #000 30%, transparent 95%);
-          mask-image: radial-gradient(90% 80% at 60% 40%, #000 30%, transparent 95%);
+    url("../assets/images/hero-bg-top.svg") 50% 0 / min(100%, 1735px) auto no-repeat,
+    url("../assets/images/hero-bg-bottom.svg") 50% 100% / min(100%, 1735px) auto no-repeat,
+    radial-gradient(26% 36% at 65% 24%, rgba(0, 76, 150, .5), transparent 72%),
+    radial-gradient(34% 22% at 72% 88%, rgba(0, 66, 140, .32), transparent 72%);
 }
 .hero-container {
   width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 28px;
