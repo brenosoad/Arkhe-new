@@ -541,3 +541,23 @@ html.intro-lock{overflow:hidden}
 .phone-hero .ph-chart i:nth-child(6){animation-delay:calc(var(--p0) + 2.2s),calc(var(--p0) + 6.0s)}
 .phone-hero .ph-chart i:nth-child(7){animation-delay:calc(var(--p0) + 2.3s),calc(var(--p0) + 6.4s)}
 @media(prefers-reduced-motion:reduce){.phone-hero *{animation:none!important}}
+
+/* gráficos que crescem ao entrar na tela */
+@keyframes lineDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes areaIn{from{opacity:0}to{opacity:1}}
+@keyframes dotPop{from{transform:scale(0);opacity:0}60%{transform:scale(1.5)}to{transform:scale(1);opacity:1}}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bergPop{from{transform:scale(0);opacity:0}60%{transform:scale(1.5)}to{transform:scale(1);opacity:1}}
+.js-anim .a-line{stroke-dasharray:1;stroke-dashoffset:1}
+.js-anim .a-area{opacity:0}
+.js-anim .a-dot{opacity:0}
+.js-anim .bars u{transform:scaleX(0);transform-origin:left}
+.js-anim .tools:not(.go) #bergDots circle{opacity:0}
+.go .a-line{animation:lineDraw 1.6s cubic-bezier(.4,.1,.2,1) .2s forwards}
+.go .a-area{animation:areaIn 1.2s ease .9s forwards}
+.go .a-dot{transform-box:fill-box;transform-origin:center;animation:dotPop .5s cubic-bezier(.3,.8,.3,1) 1.7s forwards}
+.go .bars u{animation:barGrow 1.1s cubic-bezier(.3,.7,.2,1) forwards}
+.go .bars div:nth-child(1) u{animation-delay:.2s}.go .bars div:nth-child(2) u{animation-delay:.38s}.go .bars div:nth-child(3) u{animation-delay:.56s}.go .bars div:nth-child(4) u{animation-delay:.74s}
+.tools.go #bergDots circle{transform-box:fill-box;transform-origin:center;animation:bergPop .5s cubic-bezier(.3,.8,.3,1) backwards}
+.tools.go #bergDots circle:nth-child(1){animation-delay:.1s}.tools.go #bergDots circle:nth-child(2){animation-delay:.28s}.tools.go #bergDots circle:nth-child(3){animation-delay:.46s}.tools.go #bergDots circle:nth-child(4){animation-delay:.64s}.tools.go #bergDots circle:nth-child(5){animation-delay:.82s}.tools.go #bergDots circle:nth-child(6){animation-delay:1s}
+@media(prefers-reduced-motion:reduce){.js-anim .a-line{stroke-dasharray:none;stroke-dashoffset:0}.js-anim .a-area,.js-anim .a-dot{opacity:1}.js-anim .tools:not(.go) #bergDots circle{opacity:.5}.js-anim .bars u{transform:none}.go *{animation:none!important}}

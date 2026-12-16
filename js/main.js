@@ -73,3 +73,15 @@
     io.observe(e);
   });
 })();
+
+/* gráficos que crescem ao entrar na tela */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const els = [...document.querySelectorAll('.figs, .tools')];
+  if (!els.length) return;
+  document.documentElement.classList.add('js-anim');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('go'); io.unobserve(en.target); } });
+  }, { threshold: 0.3 });
+  els.forEach(e => io.observe(e));
+})();
