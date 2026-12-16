@@ -362,3 +362,17 @@ html.intro-lock{overflow:hidden}
 .hero{padding:150px 0 72px}
 .marquee{margin:0;border-radius:0}
 @media(max-width:720px){.nav-wrap{margin-bottom:-64px}.hero{padding:104px 0 44px}.hero.shell{margin:0}}
+
+/* hero: composição do cartão */
+.hero-people{left:4%;bottom:7%;height:auto;display:flex;align-items:center;gap:0;transform:none}
+.hero-people img{width:84px;height:84px;aspect-ratio:1;border:3px solid #fff;border-radius:50%;box-shadow:none;object-fit:cover;object-position:center 20%}
+.hero-people img+img{margin-left:-18px}
+.hero-people span{margin-left:14px;color:#fff;font-weight:600;font-size:.92rem;line-height:1.25;max-width:9em}
+.f1{left:4%;top:9%}.f3{left:4%;top:30%}
+.f2{right:36%;top:13%;bottom:auto}
+@media(max-width:720px){
+  .hero-people{left:50%;transform:translateX(-50%);bottom:5%;width:max-content;height:auto}
+  .hero-people img{width:64px;height:64px}
+  .hero-people span{font-size:.8rem}
+  .f1{left:3%;top:4%}.f3{display:none}.f2{right:3%;top:22%;bottom:auto;transform-origin:right top}
+}
