@@ -147,7 +147,7 @@ h1, h2, h3, h4 { font-family: var(--font); line-height: 1.1; letter-spacing: -.0
 #hero {
   position: relative; overflow: hidden; isolation: isolate;
   min-height: 100svh;
-  padding: 150px 0 230px;
+  padding: 150px 0 205px;
   display: flex; align-items: center;
   background: radial-gradient(120% 90% at 85% 10%, #0F2547 0%, var(--bg) 60%);
   color: #fff;
@@ -296,32 +296,32 @@ h1, h2, h3, h4 { font-family: var(--font); line-height: 1.1; letter-spacing: -.0
 .section-header p { margin-top: 20px; font-size: 1.15rem; color: var(--ink-2); max-width: 560px; }
 .section-header.light p { color: rgba(255, 255, 255, .66); }
 
-/* ---------- Prova social ---------- */
-#prova-social { position: relative; margin-top: -40px; padding: 70px 0 10px; border-radius: var(--r-xl) var(--r-xl) 0 0; }
-.prova-social-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px;
-  padding: 34px 44px; border-radius: var(--r-lg);
-  background: #fff; border: 1px solid rgba(11, 24, 48, .06);
-  box-shadow: var(--shadow-card);
+/* ---------- Dados no hero ---------- */
+.hero-stats {
+  grid-column: 1 / -1; position: relative; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between; gap: 28px 40px;
+  padding: 26px 40px; border-radius: var(--r-lg);
+  border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02));
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
 }
-.ps-stats { flex: 1; display: flex; align-items: center; justify-content: space-around; gap: 24px; }
-.ps-item { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.ps-item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .ps-item strong {
-  font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.025em;
+  font-size: clamp(2.3rem, 4.4vw, 3.2rem); font-weight: 800; line-height: 1; letter-spacing: -.025em;
   background: linear-gradient(120deg, var(--accent), var(--accent-2));
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
 }
-.ps-item span { font-size: .95rem; color: var(--ink-2); font-weight: 500; }
+.ps-item span { font-size: .95rem; color: rgba(255, 255, 255, .68); font-weight: 500; }
 .ps-star {
   font-size: .6em; margin-left: .1em; vertical-align: .18em;
   -webkit-text-fill-color: var(--accent-2); color: var(--accent-2);
 }
-.ps-divider { width: 1px; align-self: stretch; background: linear-gradient(transparent, rgba(11, 24, 48, .14), transparent); }
+.ps-divider { width: 1px; align-self: stretch; background: linear-gradient(transparent, rgba(255, 255, 255, .22), transparent); }
 .ps-item-solo { flex-direction: row; }
 .ps-item-solo span {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 12px 22px; border-radius: 999px;
-  background: var(--accent-soft); color: #B85400; font-weight: 600; font-size: .95rem;
+  background: rgba(255, 122, 0, .14); border: 1px solid rgba(255, 122, 0, .3); color: var(--accent-2); font-weight: 600; font-size: .95rem;
 }
 .ps-item-solo i { animation: spin 9s linear infinite; }
 
@@ -357,7 +357,6 @@ h1, h2, h3, h4 { font-family: var(--font); line-height: 1.1; letter-spacing: -.0
 .cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
 /* ---------- Problema (cards claros com ícone em degradê) ---------- */
-#problema { margin-top: 0; border-radius: 0; padding-top: 70px; }
 .problem-card {
   position: relative; padding: 38px 34px 40px; border-radius: var(--r-lg);
   background: #fff; border: 1px solid rgba(11, 24, 48, .06); box-shadow: var(--shadow-card);
@@ -852,7 +851,6 @@ h1, h2, h3, h4 { font-family: var(--font); line-height: 1.1; letter-spacing: -.0
   .cards-grid-3 { grid-template-columns: 1fr; }
   .cards-grid-2, .faq-list { grid-template-columns: 1fr; }
   .section { padding: 96px 0 88px; margin-top: -32px; border-radius: 32px 32px 0 0; }
-  #prova-social { margin-top: -32px; border-radius: 32px 32px 0 0; }
   .section-header { margin-bottom: 46px; }
   .pillar-num { font-size: 4.4rem; }
 }
@@ -862,8 +860,9 @@ h1, h2, h3, h4 { font-family: var(--font); line-height: 1.1; letter-spacing: -.0
   #hero::after { bottom: 78px; }
   .hero-logo-wrapper::after { font-size: .68rem; }
   .hero-btns .btn-primary, .hero-btns .btn-secondary { width: 100%; }
-  .prova-social-bar { padding: 28px 24px; }
-  .ps-stats { gap: 28px; width: 100%; justify-content: space-between; }
+  .hero-stats { flex-wrap: wrap; padding: 22px 22px; gap: 20px 18px; }
+  .hero-stats .ps-divider { display: none; }
+  .hero-stats .ps-item:not(.ps-item-solo) { flex: 1 1 40%; }
   .ps-item-solo { width: 100%; }
   .ps-item-solo span { width: 100%; justify-content: center; }
   .feature-card { flex-direction: column; gap: 20px; padding: 28px; }
