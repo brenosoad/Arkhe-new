@@ -958,3 +958,21 @@ html.intro-lock { overflow: hidden; }
 @keyframes introInnerOut { to { opacity: 0; transform: translateY(-14px) scale(.98); } }
 @keyframes introCurtain { 0% { clip-path: inset(0 0 0 0); } 99% { clip-path: inset(0 0 100% 0); visibility: visible; } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; } }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } html.intro-lock { overflow: auto; } }
+
+/* ---------- Cérebro 3D no hero ---------- */
+.hero-3d { position: relative; z-index: 2; width: 100%; height: 100%; border-radius: 34px; }
+.hero-3d .hero-img { transition: opacity .9s ease; }
+.hero-3d-stage { position: absolute; inset: -20%; pointer-events: none; }
+.hero-3d-stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .9s ease; }
+.hero-3d.is-3d .hero-3d-stage canvas { opacity: 1; }
+.hero-3d.is-3d .hero-img { opacity: 0; pointer-events: none; }
+.hero-3d.is-3d-done .hero-img { display: none; }
+.hero-3d::after {
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: -4%; height: 13%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .9s ease;
+  background: radial-gradient(closest-side, rgba(79, 180, 232, .38), rgba(255, 138, 42, .12) 62%, transparent); filter: blur(12px);
+}
+.hero-3d.is-3d::after { opacity: 1; }
+.hero-img-wrapper.has-brain { background: none; border-color: transparent; box-shadow: none; }
+.hero-img-wrapper.has-brain::before, .hero-img-wrapper.has-brain::after { display: none; }
+.hero-img-wrapper.has-brain .hero-img-shine { display: none; }
+@media (max-width: 900px) { .hero-3d-stage { inset: -14%; } }

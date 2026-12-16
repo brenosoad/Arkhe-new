@@ -31,7 +31,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="preload" as="image" href="assets/images/iceberg-hero.png" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome -->
@@ -268,7 +267,9 @@
       <div class="hero-right" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
         <div class="hero-img-wrapper">
           <div class="hero-img-glow"></div>
-          <img src="assets/images/iceberg-hero.png" alt="ARKHÉ – A Origem da Sua Aprovação" class="hero-img" />
+          <div class="hero-3d" id="heroBrain" role="img" aria-label="Cérebro humano em 3D, em vidro azul, girando lentamente">
+            <img src="assets/images/iceberg-hero.png" alt="ARKHÉ – A Origem da Sua Aprovação" class="hero-img" />
+          </div>
         </div>
       </div>
 
@@ -999,5 +1000,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
   <!-- Custom JS -->
   <script src="js/main.js?v=20261216c"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/brain3d.js?v=20261216c" defer></script>
 </body>
 </html>
