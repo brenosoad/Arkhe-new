@@ -1045,3 +1045,30 @@ html.intro-lock { overflow: hidden; }
 
 /* ---------- Campo de partículas (fundo todo) ---------- */
 .hero-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* ---------- Hero: textos novos ---------- */
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 9px; margin-bottom: 28px;
+  padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .05);
+  font-size: .84rem; font-weight: 600; letter-spacing: .01em; color: #fff;
+}
+.hero-badge i { color: var(--accent); font-size: .8rem; }
+.hero-title { font-size: clamp(2.7rem, 5.4vw, 4.7rem); font-weight: 800; line-height: 1.02; letter-spacing: -.045em; padding-top: 0; }
+.hero-subtitle-line { margin-top: 0; font-size: inherit; font-weight: 800; letter-spacing: inherit; line-height: inherit; }
+.hero-desc { max-width: 600px; margin-top: 24px; }
+.hero-btns { flex-wrap: wrap; gap: 14px 22px; }
+.hero-btns .btn-secondary { gap: 9px; }
+.hero-btns .btn-secondary i { font-size: 1.05rem; }
+.hero-link { display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; font-weight: 600; color: rgba(255, 255, 255, .85); transition: color .25s; }
+.hero-link i { font-size: .75rem; transition: transform .25s; }
+.hero-link:hover { color: var(--accent-2); }
+.hero-link:hover i { transform: translateX(3px); }
+.seal { max-width: 210px; }
+@media (max-width: 1080px) { .hero-title { font-size: clamp(2.5rem, 8vw, 3.8rem); } }
+@media (max-width: 720px) { .hero-btns .btn-secondary { width: 100%; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 15px 24px; } .hero-link { margin: 0 auto; } }
+.hero-container { grid-template-columns: 1.2fr .8fr; }
+.hero-title { font-size: clamp(2.4rem, 3.9vw, 3.7rem); }
+.hero-subtitle-line { display: block; white-space: nowrap; }
+.hero-right { margin-right: -6%; }
+.hero-img-wrapper { width: min(600px, 100%); }
+@media (max-width: 1080px) { .hero-container { grid-template-columns: 1fr; } .hero-title { font-size: clamp(2.3rem, 7.6vw, 3.4rem); } .hero-subtitle-line { white-space: normal; } .hero-right { margin-right: 0; } }
