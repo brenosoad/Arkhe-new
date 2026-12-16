@@ -1028,3 +1028,17 @@ html.intro-lock { overflow: hidden; }
     radial-gradient(34% 3% at 72% 79%, rgba(40, 140, 255, .3), transparent 80%);
 }
 .hero-bg-grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+/* ---------- Fundo interativo ---------- */
+.hero-bg-grid {
+  inset: -24px;
+  background:
+    url("../assets/images/hero-bg-tl.svg") calc(24px + var(--bx, 0) * 14px) calc(24px + var(--by, 0) * 10px) / clamp(190px, 15vw, 300px) auto no-repeat,
+    url("../assets/images/hero-bg-br.svg") calc(100% - 24px + var(--bx, 0) * -20px) calc(100% - 24px + var(--by, 0) * -14px) / clamp(300px, 23.3vw, 480px) auto no-repeat,
+    radial-gradient(34% 3% at calc(72% + var(--bx, 0) * -2%) 79%, rgba(40, 140, 255, .3), transparent 80%);
+}
+#hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 1;
+  background: radial-gradient(520px circle at var(--sx, 70%) var(--sy, 40%), rgba(40, 130, 255, .16), transparent 62%);
+}
+@media (hover: none) { #hero::before { background: radial-gradient(420px circle at var(--sx, 70%) var(--sy, 40%), rgba(40, 130, 255, .12), transparent 62%); } }

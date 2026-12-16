@@ -518,3 +518,33 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
+
+/* Fundo do hero interativo: paralaxe suave + luz que segue o cursor */
+(function () {
+  var hero = document.getElementById('hero');
+  if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0, sx = 70, sy = 40, tsx = 70, tsy = 40, active = false, visible = true, raf = 0, hasPointer = false, t0 = performance.now();
+  function onMove(e) {
+    var r = hero.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    tsx = (e.clientX - r.left) / r.width * 100;
+    tsy = (e.clientY - r.top) / r.height * 100;
+    hasPointer = true; active = true;
+  }
+  function onLeave() { hasPointer = false; }
+  hero.addEventListener('pointermove', onMove, { passive: true });
+  hero.addEventListener('pointerleave', onLeave);
+  function frame(now) {
+    raf = 0; if (!visible) return;
+    if (!hasPointer) { var t = (now - t0) / 1000; tx = Math.sin(t * 0.35) * 0.45; ty = Math.cos(t * 0.28) * 0.35; tsx = 70 + Math.sin(t * 0.3) * 12; tsy = 42 + Math.cos(t * 0.25) * 10; }
+    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; sx += (tsx - sx) * 0.08; sy += (tsy - sy) * 0.08;
+    hero.style.setProperty('--bx', cx.toFixed(3)); hero.style.setProperty('--by', cy.toFixed(3));
+    hero.style.setProperty('--sx', sx.toFixed(1) + '%'); hero.style.setProperty('--sy', sy.toFixed(1) + '%');
+    raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; kick(); }).observe(hero);
+  document.addEventListener('visibilitychange', function () { visible = !document.hidden; kick(); });
+  kick();
+})();
