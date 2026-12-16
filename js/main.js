@@ -17,8 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (introEl && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { introEl.remove(); document.documentElement.classList.remove('intro-lock'); }
   if (document.getElementById('intro')) {
     // libera a rolagem e inicia as animações de entrada quando a cortina sobe
-    setTimeout(() => { document.documentElement.classList.remove('intro-lock'); startAOS(); }, 2250);
-    setTimeout(() => { const el = document.getElementById('intro'); if (el) el.remove(); }, 3100);
+    setTimeout(() => { document.documentElement.classList.remove('intro-lock'); startAOS(); }, 2500);
+    setTimeout(() => { const el = document.getElementById('intro'); if (el) el.remove(); }, 3300);
   } else {
     startAOS();
   }
