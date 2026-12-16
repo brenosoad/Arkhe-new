@@ -355,3 +355,10 @@ html.intro-lock{overflow:hidden}
 @keyframes introInnerOut{to{opacity:0;transform:translateY(-14px) scale(.98)}}
 @keyframes introCurtain{0%{clip-path:inset(0 0 0 0)}99%{clip-path:inset(0 0 100% 0);visibility:visible}100%{clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){.intro{display:none}html.intro-lock{overflow:auto}}
+
+/* hero em largura total */
+.nav-wrap{margin-bottom:-76px}
+.hero.shell{margin:0;border-radius:0}
+.hero{padding:150px 0 72px}
+.marquee{margin:0;border-radius:0}
+@media(max-width:720px){.nav-wrap{margin-bottom:-64px}.hero{padding:104px 0 44px}.hero.shell{margin:0}}
