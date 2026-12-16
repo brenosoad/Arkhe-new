@@ -24,8 +24,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261217c" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20261217d" />
 
   <script type="application/ld+json">
   {
@@ -95,7 +95,7 @@
   <main id="topo">
 
     <!-- HERO -->
-    <section class="hero shell">
+    <section class="hero shell" aria-label="Apresentação">
       <div class="hero-in">
         <span class="chip chip-pill"><span class="mark" aria-hidden="true"></span>ARKHÉ · Turma 2027</span>
         <h1 class="hero-title">A parte da aprovação que <b class="u">nenhum livro ensina.</b></h1>
@@ -142,159 +142,111 @@
     </div>
 
     <!-- VÍDEO -->
-    <section class="sec sec-white shell" id="video">
-      <div class="wrap center">
-        <h2 class="h2">Em 2 minutos, Natan e Diogo <b>explicam a ARKHÉ.</b></h2>
-        <div class="video" id="videoCard" data-reveal>
-          <span class="video-time">2 min</span>
-          <span class="wm" aria-hidden="true"></span>
-          <button class="play" id="playBtn" aria-label="Assistir ao vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
-          <div class="video-who"><span class="avs"><img src="assets/images/natan-coelho.webp" alt="" /><img src="assets/images/diogo-bolzan.webp" alt="" /></span><b>Natan Coelho e Diogo Bolzan</b></div>
+    <section class="blk blk-white" id="video">
+      <div class="g">
+        <div class="side"><h2>Em 2 minutos, Natan e Diogo explicam a ARKHÉ.</h2></div>
+        <div class="main">
+          <div class="video" id="videoCard">
+            <span class="video-time">2 min</span>
+            <button class="play" id="playBtn" aria-label="Assistir ao vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+          </div>
+          <p class="video-cap"><span class="avs"><img src="assets/images/natan-coelho.webp" alt="" /><img src="assets/images/diogo-bolzan.webp" alt="" /></span>Natan Coelho e Diogo Bolzan</p>
         </div>
       </div>
     </section>
 
     <!-- VOCÊ SE IDENTIFICA -->
-    <section class="sec sec-sky shell" id="identifica">
-      <div class="wrap">
-        <span class="chip"><i class="ci"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></i>Você se identifica?</span>
-        <h2 class="h2">Você estuda o dia inteiro<br />e <b>a nota não sobe?</b></h2>
-        <p class="lead">Quase nunca é falta de conteúdo.</p>
-        <div class="cards3">
-          <article class="card" data-reveal>
-            <i class="ico"><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 9 4.5 12 6c3-1.5 6.5-1.5 9-.5V19c-2.5-1-6-1-9 .5-3-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg></i>
-            <h3>O jeito de estudar</h3>
-            <p>Horas na mesa não viram nota quando o seu jeito de estudar faz você esquecer tudo antes da prova.</p>
-            <div class="tags"><span>Metodologia de estudo</span><span>Revisão</span></div>
-          </article>
-          <article class="card" data-reveal>
-            <i class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>
-            <h3>Cronograma e constância</h3>
-            <p>Você começa forte na segunda e larga na quarta. Sem um cronograma que caiba no seu dia, o ritmo não se sustenta.</p>
-            <div class="tags"><span>Cronograma</span><span>Constância</span></div>
-          </article>
-          <article class="card" data-reveal>
-            <i class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></i>
-            <h3>Foco e ansiedade</h3>
-            <p>Perder a tarde no celular e travar no simulado derrubam a nota de quem sabe a matéria.</p>
-            <div class="tags"><span>Foco</span><span>Controle da ansiedade</span></div>
-          </article>
+    <section class="blk blk-tint" id="identifica">
+      <div class="g">
+        <div class="side">
+          <h2>Você estuda o dia inteiro e a nota não sobe?</h2>
+          <p class="lead">Quase nunca é falta de conteúdo.</p>
         </div>
-
-        <div class="center tools" id="ferramentas">
-          <span class="chip"><i class="ci"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></svg></i>As 6 ferramentas</span>
-          <p class="lead">Tudo o que decide a sua nota além da matéria.<br />Escolha uma para ver o que você aprende.</p>
-
-          <div class="berg" id="berg">
-            <div class="berg-sky">
-              <svg class="berg-tip" viewBox="0 0 220 130" aria-hidden="true"><path d="M20 130 80 40 108 6 140 62 168 96 200 130Z" fill="#fff" opacity=".78"/><path d="M108 6 140 62 168 96 200 130H128Z" fill="#bcd9ff" opacity=".8"/></svg>
-              <span class="berg-tag">A matéria</span>
-            </div>
-            <div class="berg-water">
-              <svg class="waves" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10c50-12 100-12 150 0s100 12 150 0 100-12 150 0 100 12 150 0 100-12 150 0 100 12 150 0 100-12 150 0 100 12 150 0V0H0z" fill="#eaf3ff"/></svg>
-              <svg class="berg-body" viewBox="0 0 400 220" aria-hidden="true"><path d="M20 20 120 8 230 16 330 60 380 120 300 190 190 212 90 170 30 100Z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><path d="M120 8 150 110 90 170M230 16 190 212M150 110 330 60M150 110 300 190" fill="none" stroke="rgba(255,255,255,.22)"/></svg>
-              <div class="berg-title">A outra parte da aprovação</div>
-              <div class="berg-chips" id="bergChips" role="tablist">
-                <button role="tab" class="on" data-i="0">Metodologia de estudo</button>
-                <button role="tab" data-i="1">Revisão</button>
-                <button role="tab" data-i="2">Cronograma</button>
-                <button role="tab" data-i="3">Constância</button>
-                <button role="tab" data-i="4">Foco</button>
-                <button role="tab" data-i="5">Controle da ansiedade</button>
-                <button class="pause" id="bergPause" aria-label="Pausar rotação"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
-              </div>
-              <p class="berg-cap" id="bergCap" aria-live="polite"><b>Metodologia de estudo (módulo M2):</b> como estudar para lembrar na prova, e não só para sentir que estudou.</p>
-            </div>
-          </div>
-          <p class="closing">Essa é a parte da aprovação que nenhum livro ensina. <b>E é ela que a ARKHÉ treina.</b></p>
+        <div class="main">
+          <ul class="issues">
+            <li><h3>O jeito de estudar</h3><p>Horas na mesa não viram nota quando o seu jeito de estudar faz você esquecer tudo antes da prova.</p><small>Ferramentas: metodologia de estudo e revisão</small></li>
+            <li><h3>Cronograma e constância</h3><p>Você começa forte na segunda e larga na quarta. Sem um cronograma que caiba no seu dia, o ritmo não se sustenta.</p><small>Ferramentas: cronograma e constância</small></li>
+            <li><h3>Foco e ansiedade</h3><p>Perder a tarde no celular e travar no simulado derrubam a nota de quem sabe a matéria.</p><small>Ferramentas: foco e controle da ansiedade</small></li>
+          </ul>
         </div>
       </div>
+    </section>
+
+    <!-- AS 6 FERRAMENTAS -->
+    <section class="blk blk-water" id="ferramentas">
+      <div class="g">
+        <div class="side">
+          <h2>As 6 ferramentas</h2>
+          <p class="lead">Tudo o que decide a sua nota além da matéria. Escolha uma para ver o que você aprende.</p>
+        </div>
+        <div class="main tools-grid">
+          <figure class="berg" aria-hidden="true">
+            <svg viewBox="0 0 400 520" role="img">
+              <rect width="400" height="150" fill="#eef5ff"/>
+              <rect y="150" width="400" height="370" fill="#cfe2fb"/>
+              <path d="M96 150 168 66 198 34 252 96 300 150Z" fill="#fff"/>
+              <path d="M198 34 252 96 300 150H206Z" fill="#d6e7fc"/>
+              <path d="M34 150H366L392 232 334 346 262 452 192 504 122 430 62 330 14 230Z" fill="#1565d8"/>
+              <path d="M34 150H366L392 232 334 346 262 452 192 504 122 430 62 330 14 230Z" fill="url(#deep)"/>
+              <defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1565d8" stop-opacity="0"/><stop offset="1" stop-color="#0a2f78" stop-opacity=".9"/></linearGradient></defs>
+              <path d="M0 150H400" stroke="#1565d8" stroke-width="1.5"/>
+              <text x="16" y="132" class="lb">A matéria</text>
+              <text x="16" y="180" class="lb lb2">A outra parte da aprovação</text>
+              <g id="bergDots" fill="#fff">
+                <circle data-i="0" cx="200" cy="214" r="6"/><circle data-i="1" cx="262" cy="244" r="6"/><circle data-i="2" cx="148" cy="278" r="6"/>
+                <circle data-i="3" cx="222" cy="330" r="6"/><circle data-i="4" cx="172" cy="394" r="6"/><circle data-i="5" cx="216" cy="446" r="6"/>
+              </g>
+            </svg>
+          </figure>
+          <ul class="tools" id="tools">
+            <li><button class="tool on" data-i="0"><b>Metodologia de estudo</b><em>Módulo M2</em><span>Como estudar para lembrar na prova, e não só para sentir que estudou.</span></button></li>
+            <li><button class="tool" data-i="1"><b>Revisão</b><em>Módulo M2</em><span>Revisar no tempo certo, com o caderno de erros e as listas de revisão da Matrix, para não esquecer o que já estudou.</span></button></li>
+            <li><button class="tool" data-i="2"><b>Cronograma</b><em>Módulo M1</em><span>Montar uma semana que funcione no seu horário real, com tempo para revisar.</span></button></li>
+            <li><button class="tool" data-i="3"><b>Constância</b><em>Módulo M1</em><span>Manter o ritmo o ano inteiro, inclusive nas semanas ruins.</span></button></li>
+            <li><button class="tool" data-i="4"><b>Foco</b><em>Módulo M4</em><span>Dormir, comer e se exercitar para render mais, e tirar o celular e as distrações do caminho.</span></button></li>
+            <li><button class="tool" data-i="5"><b>Controle da ansiedade</b><em>Módulo M3</em><span>Métodos da psicologia do esporte para o simulado e a prova: atenção plena, aclimatação e visualização guiada.</span></button></li>
+          </ul>
+        </div>
+      </div>
+      <p class="statement">Essa é a parte da aprovação que nenhum livro ensina. E é ela que a ARKHÉ treina.</p>
     </section>
 
     <!-- COMO FUNCIONA -->
-    <section class="sec sec-white shell" id="como-funciona">
-      <div class="wrap">
-        <h2 class="h2">Como funciona o <b>treinamento</b></h2>
-        <div class="steps-grid">
-          <ol class="steps" id="steps">
-            <li class="step on" data-s="0">
-              <span class="num">1</span>
-              <div><h3>Aprenda nas aulas</h3><p>Cada ferramenta tem uma trilha de aulas curtas, com algo para aplicar na mesma semana. E sai uma aula nova a cada 30 dias, do começo da rotina até a semana do ENEM.</p><div class="tags"><span>Aulas curtas por ferramenta</span><span>Aula nova a cada 30 dias</span></div></div>
-            </li>
-            <li class="step" data-s="1">
-              <span class="num">2</span>
-              <div><h3>Aplique na sua rotina</h3><p>Na primeira semana, você monta o seu cronograma com o método da ARKHÉ: um plano que cabe no seu dia real, com tempo para revisar. E ajusta com a gente na mentoria.</p><div class="tags"><span>O seu cronograma</span></div></div>
-            </li>
-            <li class="step" data-s="2">
-              <span class="num">3</span>
-              <div><h3>Tire dúvidas na mentoria</h3><p>Todo mês, um encontro ao vivo em grupo com Natan e Diogo para tirar dúvidas e ajustar o seu treino. Fica gravado. Entre um encontro e outro, você troca experiências no grupo da turma, só com alunos da ARKHÉ.</p><div class="tags"><span>Mentoria ao vivo todo mês</span><span>Grupo da turma</span></div></div>
-            </li>
-            <li class="step" data-s="3">
-              <span class="num">4</span>
-              <div><h3>Veja o seu progresso na Matrix</h3><p>No app, você registra os seus estudos e acompanha o seu progresso em números: questões, simulados, redações, caderno de erros e listas de revisão.</p><div class="tags"><span>Matrix</span></div></div>
-            </li>
+    <section class="blk blk-white" id="como-funciona">
+      <div class="g">
+        <div class="side"><h2>Como funciona o treinamento</h2></div>
+        <div class="main">
+          <ol class="flow">
+            <li><span class="n">1</span><div><h3>Aprenda nas aulas</h3><p>Cada ferramenta tem uma trilha de aulas curtas, com algo para aplicar na mesma semana. E sai uma aula nova a cada 30 dias, do começo da rotina até a semana do ENEM.</p></div></li>
+            <li><span class="n">2</span><div><h3>Aplique na sua rotina</h3><p>Na primeira semana, você monta o seu cronograma com o método da ARKHÉ: um plano que cabe no seu dia real, com tempo para revisar. E ajusta com a gente na mentoria.</p></div></li>
+            <li><span class="n">3</span><div><h3>Tire dúvidas na mentoria</h3><p>Todo mês, um encontro ao vivo em grupo com Natan e Diogo para tirar dúvidas e ajustar o seu treino. Fica gravado. Entre um encontro e outro, você troca experiências no grupo da turma, só com alunos da ARKHÉ.</p></div></li>
+            <li><span class="n">4</span><div><h3>Veja o seu progresso na Matrix</h3><p>No app, você registra os seus estudos e acompanha o seu progresso em números: questões, simulados, redações, caderno de erros e listas de revisão.</p></div></li>
           </ol>
-          <div class="steps-phone">
-            <div class="phone" aria-hidden="true">
-              <div class="phone-screen" id="stepScreens">
-                <div class="scr on" data-s="0">
-                  <div class="ph-top between"><b class="big">Aulas</b><em class="pill">M2</em></div>
-                  <div class="ph-lesson"><span class="play-s"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><b>Metodologia de estudo</b></div>
-                  <div class="ph-prog"><i style="width:62%"></i></div>
-                  <div class="ph-card"><div class="row"><i class="sq on"></i><i class="bar w70"></i></div><div class="row"><i class="sq"></i><i class="bar w50"></i></div></div>
-                </div>
-                <div class="scr" data-s="1">
-                  <div class="ph-top between"><b class="big">Hoje</b><em class="lk">Cronograma</em></div>
-                  <div class="ph-card"><div class="wk"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div><div class="dots"><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d now"></i><i class="d o"></i><i class="d o"></i><i class="d o"></i></div></div>
-                  <div class="ph-card"><div class="row"><i class="ck on"></i><i class="bar w70"></i></div><div class="row"><i class="ck on"></i><i class="bar w50"></i></div><div class="row"><i class="ck"></i><i class="bar w80"></i></div><div class="row"><i class="ck"></i><i class="bar w40"></i></div></div>
-                  <div class="ph-card"><div class="row"><i class="sq rv"></i><span class="rvt"><b>Revisão</b><i class="bar w60"></i></span></div></div>
-                </div>
-                <div class="scr" data-s="2">
-                  <div class="ph-top between"><b class="big">Mentoria</b><em class="pill">Ao vivo</em></div>
-                  <div class="ph-live"><span class="wm" aria-hidden="true"></span><b>Encontro do mês</b><small>com Natan e Diogo</small></div>
-                  <div class="ph-card"><div class="row"><i class="sq on"></i><i class="bar w70"></i></div><div class="row"><i class="sq on"></i><i class="bar w50"></i></div></div>
-                  <div class="ph-card"><b class="tiny">Grupo da turma</b><i class="bar w80"></i></div>
-                </div>
-                <div class="scr" data-s="3">
-                  <div class="ph-top between"><b class="big">Matrix</b><em class="pill">Progresso</em></div>
-                  <div class="ph-card ph-chart"><i style="height:30%"></i><i style="height:52%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:56%"></i><i style="height:92%"></i><i style="height:76%"></i></div>
-                  <div class="ph-card"><div class="hb"><span>Linguagens</span><i><u style="width:72%"></u></i></div><div class="hb"><span>Matemática</span><i><u style="width:85%"></u></i></div></div>
-                </div>
-              </div>
-            </div>
+          <div class="cta-row">
+            <a href="https://pay.hotmart.com/W104561363R?off=m2tmzzrt&amp;hotfeature=51&amp;_hi=eyJjaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJiaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJzaWQiOiIyNWI2Nzk2NTc5MzY0ZjMzYjEyZDE4MzZlYWM2ODVmNiJ9.1774665343636&amp;bid=1774665344939" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Entrar na ARKHÉ <i class="ar">→</i></a>
+            <span class="seal"><i class="shield"></i>Garantia de 7 dias</span>
           </div>
-        </div>
-        <div class="cta-row">
-          <a href="https://pay.hotmart.com/W104561363R?off=m2tmzzrt&amp;hotfeature=51&amp;_hi=eyJjaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJiaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJzaWQiOiIyNWI2Nzk2NTc5MzY0ZjMzYjEyZDE4MzZlYWM2ODVmNiJ9.1774665343636&amp;bid=1774665344939" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Entrar na ARKHÉ <i class="ar">→</i></a>
-          <span class="seal"><i class="shield"></i>Garantia de 7 dias</span>
         </div>
       </div>
     </section>
 
-    <!-- O QUE TEM DENTRO -->
-    <section class="sec sec-deep shell" id="modulos">
-      <div class="wrap">
-        <span class="chip chip-dark"><i class="ci"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></svg></i>O que tem dentro</span>
-        <h2 class="h2 on-dark">5 módulos ligados às <b>6 ferramentas.</b></h2>
-        <div class="mods">
-          <div class="mod"><i class="mn">M1</i><h3>Cronograma e constância</h3><p>Como montar uma semana que funcione no seu horário real, escolher entre cursinho online e presencial e manter o ritmo o ano inteiro.</p></div>
-          <div class="mod"><i class="mn">M2</i><h3>Metodologia de estudo e revisão</h3><p>Estudo ativo, teoria, questões, revisão e simulados, do jeito que faz você lembrar na prova.</p></div>
-          <div class="mod"><i class="mn">M3</i><h3>Controle da ansiedade</h3><p>Métodos da psicologia do esporte para simulado e prova: atenção plena, aclimatação e visualização guiada.</p></div>
-          <div class="mod"><i class="mn">M4</i><h3>Foco e energia</h3><p>Como dormir, comer e se exercitar para render mais, e como tirar o celular e as distrações do caminho.</p></div>
-          <div class="mod"><i class="mn">M5</i><h3>Mentorias e avisos</h3><p>Gravações dos encontros ao vivo, materiais e avisos da turma.</p></div>
-        </div>
-        <div class="split">
-          <div class="glass">
-            <h3>Benefícios</h3>
-            <ul class="ticks-col">
-              <li><i class="tick"></i>Acesso até dezembro de 2027</li>
-              <li><i class="tick"></i>Mentoria ao vivo todo mês com Natan e Diogo</li>
-              <li><i class="tick"></i>Grupo da turma</li>
-              <li><i class="tick"></i>Suporte direto com os mentores pelo WhatsApp</li>
-            </ul>
-          </div>
-          <div class="glass guar">
-            <i class="ico ico-solid"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.4 2.4 4-4.4"/></svg></i>
+    <!-- MÓDULOS -->
+    <section class="blk blk-tint" id="modulos">
+      <div class="g">
+        <div class="side"><h2>5 módulos ligados às 6 ferramentas.</h2></div>
+        <div class="main">
+          <table class="syl">
+            <thead><tr><th scope="col">Módulo</th><th scope="col">O que você aprende</th><th scope="col">Ferramentas</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><b>M1</b>Cronograma e constância</th><td>Como montar uma semana que funcione no seu horário real, escolher entre cursinho online e presencial e manter o ritmo o ano inteiro.</td><td>Cronograma, constância</td></tr>
+              <tr><th scope="row"><b>M2</b>Metodologia de estudo e revisão</th><td>Estudo ativo, teoria, questões, revisão e simulados, do jeito que faz você lembrar na prova.</td><td>Metodologia de estudo, revisão</td></tr>
+              <tr><th scope="row"><b>M3</b>Controle da ansiedade</th><td>Métodos da psicologia do esporte para simulado e prova: atenção plena, aclimatação e visualização guiada.</td><td>Controle da ansiedade</td></tr>
+              <tr><th scope="row"><b>M4</b>Foco e energia</th><td>Como dormir, comer e se exercitar para render mais, e como tirar o celular e as distrações do caminho.</td><td>Foco</td></tr>
+              <tr><th scope="row"><b>M5</b>Mentorias e avisos</th><td>Gravações dos encontros ao vivo, materiais e avisos da turma.</td><td>Apoio a todas</td></tr>
+            </tbody>
+          </table>
+          <div class="pair">
+            <div><h3>Benefícios</h3><ul class="plain"><li>Acesso até dezembro de 2027</li><li>Mentoria ao vivo todo mês com Natan e Diogo</li><li>Grupo da turma</li><li>Suporte direto com os mentores pelo WhatsApp</li></ul></div>
             <div><h3>Garantia de 7 dias</h3><p>Se não fizer sentido para você, devolvemos 100% do valor pela Hotmart.</p></div>
           </div>
         </div>
@@ -302,172 +254,141 @@
     </section>
 
     <!-- MATRIX -->
-    <section class="sec sec-sky shell" id="matrix">
-      <div class="wrap">
-        <span class="chip"><i class="ci"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></i>Matrix</span>
-        <h2 class="h2">Matrix: o seu <b>progresso<br />em números</b></h2>
-        <p class="lead lead-w">A Matrix é o app onde você registra seus estudos e acompanha o seu progresso em números: questões, simulados, redações, caderno de erros, gerador de listas de revisão, cronograma de estudos e métricas.</p>
-
-        <div class="bento">
-          <article class="bx b-panel" data-reveal>
-            <div class="mock mock-panel">
-              <div class="mp-l"><div class="dots"><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d"></i><i class="d"></i></div><div class="row"><i class="sq on"></i><i class="bar w70"></i></div><div class="row"><i class="sq on"></i><i class="bar w50"></i></div><div class="row"><i class="sq"></i><i class="bar w60"></i></div></div>
-              <div class="mp-r"><i class="bar w40"></i><div class="ph-chart big"><i style="height:30%"></i><i style="height:52%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:56%"></i><i style="height:100%"></i><i style="height:78%"></i></div></div>
-            </div>
-            <p><b>Painel inicial:</b> as tarefas do seu cronograma e as suas métricas.</p>
-          </article>
-          <article class="bx b-sim" data-reveal>
-            <div class="mock mock-sim">
-              <div class="hb"><span>Linguagens</span><i><u style="width:70%"></u></i></div>
-              <div class="hb"><span>Humanas</span><i><u style="width:55%"></u></i></div>
-              <div class="hb"><span>Natureza</span><i><u style="width:62%"></u></i></div>
-              <div class="hb"><span>Matemática</span><i><u style="width:78%"></u></i></div>
-            </div>
-            <p><b>Simulados:</b> seus acertos por área, prova a prova.</p>
-          </article>
-          <article class="bx b-rev" data-reveal>
-            <div class="mock mock-rev"><div class="mr-h"><i class="bar w50"></i><i class="rf"></i></div><div class="row"><i class="sq on"></i><i class="bar w60"></i><i class="bar w15"></i></div><div class="row"><i class="sq lt"></i><i class="bar w50"></i><i class="bar w15"></i></div><div class="row"><i class="sq dk"></i><i class="bar w60"></i><i class="bar w15"></i></div></div>
-            <p><b>Listas de revisão:</b> a Matrix gera listas para você revisar o que já estudou.</p>
-          </article>
-          <article class="bx b-err" data-reveal>
-            <div class="mock mock-err"><div class="c3"></div><div class="c2"></div><div class="c1"><i class="bar w30 blue"></i><i class="bar w90"></i><i class="bar w60"></i></div></div>
-            <p><b>Caderno de erros:</b> cada erro vira um cartão para revisar.</p>
-          </article>
-          <article class="bx b-q" data-reveal>
-            <div class="mock mock-q"><div class="donut"></div><ul><li><i class="lg d1"></i><i class="bar w80"></i></li><li><i class="lg d2"></i><i class="bar w60"></i></li><li><i class="lg d3"></i><i class="bar w70"></i></li></ul></div>
-            <p><b>Questões:</b> quantas você fez, de qual área e quantas acertou.</p>
-          </article>
-          <article class="bx b-red" data-reveal>
-            <div class="mock mock-red">
-              <svg viewBox="0 0 520 200" preserveAspectRatio="none" aria-hidden="true">
-                <defs><linearGradient id="rg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4fa8ff" stop-opacity=".35"/><stop offset="1" stop-color="#4fa8ff" stop-opacity="0"/></linearGradient><linearGradient id="rl" x1="0" x2="1"><stop offset="0" stop-color="#4fa8ff"/><stop offset="1" stop-color="#0b3c9e"/></linearGradient></defs>
-                <path d="M16 150 70 134 124 142 178 112 232 118 286 90 340 78 394 64 448 44 V200H16Z" fill="url(#rg)"/>
-                <polyline points="16,150 70,134 124,142 178,112 232,118 286,90 340,78 394,64 448,44" fill="none" stroke="url(#rl)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-                <g fill="#fff" stroke="#1565d8" stroke-width="2.5"><circle cx="16" cy="150" r="5"/><circle cx="70" cy="134" r="5"/><circle cx="124" cy="142" r="5"/><circle cx="178" cy="112" r="5"/><circle cx="232" cy="118" r="5"/><circle cx="286" cy="90" r="5"/><circle cx="340" cy="78" r="5"/><circle cx="394" cy="64" r="5"/></g><circle cx="448" cy="44" r="6" fill="#1565d8" stroke="#fff" stroke-width="2.5"/>
+    <section class="blk blk-white" id="matrix">
+      <div class="g">
+        <div class="side">
+          <h2>Matrix: o seu progresso em números</h2>
+          <p class="lead">A Matrix é o app onde você registra seus estudos e acompanha o seu progresso em números: questões, simulados, redações, caderno de erros, gerador de listas de revisão, cronograma de estudos e métricas.</p>
+          <a href="https://app.hotmart.com/" target="_blank" rel="noopener" class="btn btn-primary btn-md">Acessar a Matrix <i class="ar">→</i></a>
+        </div>
+        <div class="main">
+          <div class="figs">
+            <figure>
+              <svg viewBox="0 0 320 170" role="img" aria-label="Gráfico de exemplo: evolução das notas de redação">
+                <g stroke="#d5e4f8"><path d="M10 30H310M10 70H310M10 110H310M10 150H310"/></g>
+                <path d="M20 128 58 116 96 122 134 94 172 98 210 74 248 62 286 36V150H20Z" fill="#dcebff"/>
+                <polyline points="20,128 58,116 96,122 134,94 172,98 210,74 248,62 286,36" fill="none" stroke="#1565d8" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="286" cy="36" r="4.5" fill="#1565d8"/>
               </svg>
-            </div>
-            <p><b>Redações:</b> a evolução das suas notas.</p>
-          </article>
-          <article class="bx b-app" data-reveal>
-            <span class="mark mark-w" aria-hidden="true"></span>
-            <h3>Matrix</h3>
-            <p>O app do seu progresso.</p>
-            <a href="https://app.hotmart.com/" target="_blank" rel="noopener" class="btn btn-white btn-sm">Acessar a Matrix <i class="ar">→</i></a>
-            <span class="wm" aria-hidden="true"></span>
-          </article>
+              <figcaption><b>Redações:</b> a evolução das suas notas.</figcaption>
+            </figure>
+            <figure>
+              <div class="bars">
+                <div><span>Linguagens</span><i><u style="width:70%"></u></i></div>
+                <div><span>Humanas</span><i><u style="width:55%"></u></i></div>
+                <div><span>Natureza</span><i><u style="width:62%"></u></i></div>
+                <div><span>Matemática</span><i><u style="width:78%"></u></i></div>
+              </div>
+              <figcaption><b>Simulados:</b> seus acertos por área, prova a prova.</figcaption>
+            </figure>
+          </div>
+          <p class="note">Gráficos de exemplo, sem dados reais de alunos.</p>
+          <dl class="feat">
+            <div><dt>Painel inicial</dt><dd>As tarefas do seu cronograma e as suas métricas.</dd></div>
+            <div><dt>Listas de revisão</dt><dd>A Matrix gera listas para você revisar o que já estudou.</dd></div>
+            <div><dt>Caderno de erros</dt><dd>Cada erro vira um cartão para revisar.</dd></div>
+            <div><dt>Questões</dt><dd>Quantas você fez, de qual área e quantas acertou.</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- MENTORES -->
-    <section class="sec sec-deep shell" id="mentores">
-      <div class="wrap">
-        <span class="chip chip-dark"><i class="ci"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.6.1 4.5 1.8 4.5 4.5"/></svg></i>Mentores</span>
-        <h2 class="h2 on-dark">Quem viveu o cursinho e<br /><b>organizou o que funciona.</b></h2>
-        <div class="mentors">
-          <article class="mentor" data-reveal>
-            <div class="mentor-ph"><img src="assets/images/natan-coelho.webp" alt="Natan Coelho" loading="lazy" width="800" height="800" /></div>
-            <div class="mentor-body">
+    <section class="blk blk-tint" id="mentores">
+      <div class="g">
+        <div class="side"><h2>Quem viveu o cursinho e organizou o que funciona.</h2></div>
+        <div class="main">
+          <article class="mentor">
+            <img src="assets/images/natan-coelho.webp" alt="Natan Coelho" loading="lazy" width="800" height="800" />
+            <div>
               <h3>Natan Coelho</h3>
-              <p class="role">Cofundador e mentor · Cronograma, constância, sono e biohacking</p>
-              <div class="tags tags-dark"><span>980 na redação do ENEM 3 vezes</span><span>Dezenas de aprovações em Medicina</span></div>
+              <p class="role">Cofundador e mentor. Cronograma, constância, sono e biohacking.</p>
               <p class="bio">Natan Coelho foi aluno mediano no colégio e conhece a frustração de <strong>estudar até a exaustão e ver a nota não subir.</strong> Aprendeu tudo na raça e, com a neurociência da aprendizagem, separou o que funciona do que é enganação. Na ARKHÉ, <strong>ele treina você em cronograma, constância, sono e biohacking</strong> aplicados ao ENEM e aos vestibulares.</p>
-              <ul class="ticks-col sm"><li><i class="tick"></i>Desde 2021 com ENEM e vestibulares</li><li><i class="tick"></i>Centenas de alunos acompanhados</li></ul>
+              <ul class="facts"><li>980 na redação do ENEM 3 vezes</li><li>Dezenas de aprovações em Medicina</li><li>Desde 2021 com ENEM e vestibulares</li><li>Centenas de alunos acompanhados</li></ul>
             </div>
           </article>
-          <article class="mentor" data-reveal>
-            <div class="mentor-ph"><img src="assets/images/diogo-bolzan.webp" alt="Diogo Bolzan" loading="lazy" width="800" height="800" /></div>
-            <div class="mentor-body">
+          <article class="mentor">
+            <img src="assets/images/diogo-bolzan.webp" alt="Diogo Bolzan" loading="lazy" width="800" height="800" />
+            <div>
               <h3>Diogo Bolzan</h3>
-              <p class="role">Cofundador e mentor · Metodologia de estudo, revisão, simulados e estratégia de prova</p>
-              <div class="tags tags-dark"><span>10 anos de taekwondo</span></div>
+              <p class="role">Cofundador e mentor. Metodologia de estudo, revisão, simulados e estratégia de prova.</p>
               <p class="bio">Diogo Bolzan treinou taekwondo por 10 anos e <strong>trouxe do esporte de alto rendimento o jeito de se preparar para um dia decisivo.</strong> Na ARKHÉ, <strong>ele treina você em metodologia de estudo, revisão, simulados e estratégia de prova,</strong> para chegar à prova sabendo o que fazer.</p>
-              <ul class="ticks-col sm"><li><i class="tick"></i>Desde 2024 com ENEM e vestibulares</li><li><i class="tick"></i>Centenas de alunos acompanhados</li></ul>
+              <ul class="facts"><li>10 anos de taekwondo</li><li>Desde 2024 com ENEM e vestibulares</li><li>Centenas de alunos acompanhados</li></ul>
             </div>
           </article>
+          <a href="https://wa.me/5516997154385" target="_blank" rel="noopener" class="btn btn-ghost btn-md">Falar com os mentores</a>
         </div>
-        <a href="https://wa.me/5516997154385" target="_blank" rel="noopener" class="btn btn-white btn-md"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Falar com os mentores</a>
       </div>
     </section>
 
     <!-- DEPOIMENTOS (oculto até haver relatos autorizados) -->
-    <section class="sec sec-white shell" id="depoimentos" hidden>
-      <div class="wrap">
-        <span class="chip"><i class="ci"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16A2.5 2.5 0 0 1 4 13.5z"/></svg></i>O que dizem os alunos</span>
-        <h2 class="h2">O que muda quando você<br /><b>treina a outra metade</b></h2>
-        <div class="cards3" id="depoGrid"></div>
-        <p class="lead">Mais relatos no destaque “Alunos” do nosso <a href="https://instagram.com/icebergeducacao" target="_blank" rel="noopener" class="ul-link">Instagram</a>.</p>
-      </div>
+    <section class="blk blk-white" id="depoimentos" hidden>
+      <div class="g"><div class="side"><h2>O que muda quando você treina a outra metade</h2></div><div class="main"><p class="lead">Mais relatos no destaque “Alunos” do nosso <a href="https://instagram.com/icebergeducacao" target="_blank" rel="noopener" class="ul-link">Instagram</a>.</p></div></div>
     </section>
 
     <!-- PAIS -->
-    <section class="sec sec-sky shell" id="pais">
-      <div class="wrap pais">
-        <div>
-          <span class="chip"><i class="ci"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Para pais e mães</span>
-          <h2 class="h2">Seu filho já tem a<br /><b>matéria no cursinho.</b></h2>
-          <p class="lead lead-w">A ARKHÉ treina a outra parte da aprovação: metodologia de estudo, revisão, cronograma, constância, foco e controle da ansiedade, com mentoria ao vivo e o seu progresso em métricas na Matrix.</p>
-          <a href="https://wa.me/?text=Achei%20um%20treinamento%20para%20o%20ENEM%20e%20os%20vestibulares%20que%20cuida%20da%20parte%20que%20nenhum%20livro%20ensina%3A%20metodologia%20de%20estudo%2C%20revis%C3%A3o%2C%20cronograma%20e%20controle%20da%20ansiedade.%20D%C3%A1%20uma%20olhada%3A%20https%3A%2F%2Ficebergeducacao.com.br" target="_blank" rel="noopener" class="btn btn-primary btn-md"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m21 3-9.5 18-2.2-7.8L2 11z M21 3 9.3 13.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Mandar para meu pai ou minha mãe</a>
+    <section class="blk blk-white" id="pais">
+      <div class="g">
+        <div class="side">
+          <h2>Seu filho já tem a matéria no cursinho.</h2>
         </div>
-        <div class="wa-prev">
-          <small>A mensagem que o botão manda pelo WhatsApp:</small>
-          <div class="wa-card">
-            <div class="wa-bub">Achei um treinamento para o ENEM e os vestibulares que cuida da parte que nenhum livro ensina: metodologia de estudo, revisão, cronograma e controle da ansiedade. Dá uma olhada: <a href="https://icebergeducacao.com.br">icebergeducacao.com.br</a></div>
-            <div class="wa-link"><span class="mark mark-sm mark-app"></span><div><b>ARKHÉ · A parte da aprovação que nenhum livro ensina</b><small>icebergeducacao.com.br</small></div></div>
+        <div class="main">
+          <p class="lead big">A ARKHÉ treina a outra parte da aprovação: metodologia de estudo, revisão, cronograma, constância, foco e controle da ansiedade, com mentoria ao vivo e o seu progresso em métricas na Matrix.</p>
+          <div class="wa">
+            <p class="wa-k">A mensagem que o botão manda pelo WhatsApp:</p>
+            <p class="wa-b">Achei um treinamento para o ENEM e os vestibulares que cuida da parte que nenhum livro ensina: metodologia de estudo, revisão, cronograma e controle da ansiedade. Dá uma olhada: <a href="https://icebergeducacao.com.br">icebergeducacao.com.br</a></p>
           </div>
+          <a href="https://wa.me/?text=Achei%20um%20treinamento%20para%20o%20ENEM%20e%20os%20vestibulares%20que%20cuida%20da%20parte%20que%20nenhum%20livro%20ensina%3A%20metodologia%20de%20estudo%2C%20revis%C3%A3o%2C%20cronograma%20e%20controle%20da%20ansiedade.%20D%C3%A1%20uma%20olhada%3A%20https%3A%2F%2Ficebergeducacao.com.br" target="_blank" rel="noopener" class="btn btn-primary btn-md">Mandar para meu pai ou minha mãe</a>
         </div>
       </div>
     </section>
 
     <!-- PLANOS -->
-    <section class="sec sec-white shell" id="planos">
-      <div class="wrap center">
-        <span class="chip"><i class="ci"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>Turma 2027</span>
-        <h2 class="h2">Tudo o que está <b>incluído</b></h2>
-
-        <div class="offer" data-reveal>
-          <div class="receipt">
-            <div class="rc-h"><b>ARKHÉ · TURMA 2027</b><span>RECIBO</span></div>
-            <small class="rc-k">O QUE VOCÊ LEVA</small>
-            <ul>
-              <li><i class="ri"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></svg></i><span>5 módulos ligados às 6 ferramentas</span><u></u><i class="ok"></i></li>
-              <li><i class="ri"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></i><span>Matrix, o app do seu progresso</span><u></u><i class="ok"></i></li>
-              <li><i class="ri"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10.5 5-3v9l-5-3"/></svg></i><span>Mentoria ao vivo todo mês, gravada</span><u></u><i class="ok"></i></li>
-              <li><i class="ri"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><span>Aula nova a cada 30 dias</span><u></u><i class="ok"></i></li>
-              <li><i class="ri"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.6.1 4.5 1.8 4.5 4.5"/></svg></i><span>Grupo da turma</span><u></u><i class="ok"></i></li>
-              <li><i class="ri"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><span>Acesso até dezembro de 2027</span><u></u><i class="ok"></i></li>
-              <li><i class="ri"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6z"/></svg></i><span>Garantia de 7 dias</span><u></u><i class="ok"></i></li>
-            </ul>
-            <small class="rc-f">O acesso chega por e-mail assim que o pagamento é confirmado.</small>
-          </div>
-          <div class="price">
-            <small class="pk">Investimento na Turma 2027</small>
-            <div class="pv"><span class="rs">R$</span><strong>497</strong><span class="av">à vista</span></div>
-            <p class="px">ou 12x de <b>R$ 55,36</b> no cartão</p>
-            <div class="pay"><span>Pix</span><span>Cartão em até 12x</span><span>Boleto</span><span>Apple Pay</span></div>
-            <p class="cupom"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.3" fill="currentColor"/></svg><span>Cupom de 15% para quem participa do lançamento e de 10% para quem está na comunidade da Iceberg. Os cupons não se somam.</span></p>
-            <a href="https://pay.hotmart.com/W104561363R?off=m2tmzzrt&amp;hotfeature=51&amp;_hi=eyJjaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJiaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJzaWQiOiIyNWI2Nzk2NTc5MzY0ZjMzYjEyZDE4MzZlYWM2ODVmNiJ9.1774665343636&amp;bid=1774665344939" target="_blank" rel="noopener" class="btn btn-white btn-block">Entrar na ARKHÉ <i class="ar">→</i></a>
-            <small class="secure"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Pagamento 100% seguro pela Hotmart</small>
-          </div>
+    <section class="blk blk-tint" id="planos">
+      <div class="g">
+        <div class="side">
+          <h2>Tudo o que está incluído</h2>
+          <p class="lead"><strong>Garantia de 7 dias.</strong> Comece as aulas e use a Matrix. Se não fizer sentido para você, devolvemos 100% do valor pela Hotmart.</p>
         </div>
-
-        <div class="guarantee" data-reveal>
-          <div class="seal7"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ" startOffset="0">GARANTIA DE 7 DIAS · 100% DE VOLTA · </textPath></text></svg><span><b>7</b><small>DIAS</small></span></div>
-          <p><b>Garantia de 7 dias.</b> Comece as aulas e use a Matrix. Se não fizer sentido para você, devolvemos 100% do valor pela Hotmart.</p>
+        <div class="main">
+          <div class="offer">
+            <div class="receipt">
+              <p class="rc-h"><b>ARKHÉ, Turma 2027</b><span>Recibo</span></p>
+              <ul>
+                <li>5 módulos ligados às 6 ferramentas</li>
+                <li>Matrix, o app do seu progresso</li>
+                <li>Mentoria ao vivo todo mês, gravada</li>
+                <li>Aula nova a cada 30 dias</li>
+                <li>Grupo da turma</li>
+                <li>Acesso até dezembro de 2027</li>
+                <li>Garantia de 7 dias</li>
+              </ul>
+              <p class="rc-f">O acesso chega por e-mail assim que o pagamento é confirmado.</p>
+            </div>
+            <div class="price">
+              <p class="pk">Investimento na Turma 2027</p>
+              <p class="pv"><span class="rs">R$</span><strong>497</strong><span class="av">à vista</span></p>
+              <p class="px">ou 12x de <b>R$ 55,36</b> no cartão</p>
+              <p class="pay">Pix, cartão em até 12x, boleto e Apple Pay</p>
+              <p class="cupom">Cupom de 15% para quem participa do lançamento e de 10% para quem está na comunidade da Iceberg. Os cupons não se somam.</p>
+              <a href="https://pay.hotmart.com/W104561363R?off=m2tmzzrt&amp;hotfeature=51&amp;_hi=eyJjaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJiaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJzaWQiOiIyNWI2Nzk2NTc5MzY0ZjMzYjEyZDE4MzZlYWM2ODVmNiJ9.1774665343636&amp;bid=1774665344939" target="_blank" rel="noopener" class="btn btn-white btn-block">Entrar na ARKHÉ <i class="ar">→</i></a>
+              <p class="secure">Pagamento 100% seguro pela Hotmart</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- DÚVIDAS -->
-    <section class="sec sec-sky shell" id="duvidas">
-      <div class="wrap faq-grid">
-        <div class="faq-side">
-          <h2 class="h2">Dúvidas</h2>
+    <section class="blk blk-white" id="duvidas">
+      <div class="g">
+        <div class="side">
+          <h2>Dúvidas</h2>
           <p class="lead">Não achou o que procurava?</p>
-          <a href="https://wa.me/5516997154385" target="_blank" rel="noopener" class="btn btn-outline btn-md"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Falar com a gente no WhatsApp</a>
-          <small class="official"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.8 12 2.4 2.4 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Número oficial: (16) 99715-4385</small>
+          <a href="https://wa.me/5516997154385" target="_blank" rel="noopener" class="btn btn-ghost btn-md">Falar com a gente no WhatsApp</a>
+          <p class="note">Número oficial: (16) 99715-4385</p>
         </div>
-        <div class="faq" id="faq">
+        <div class="main faq" id="faq">
           <details open><summary>Para quem é a ARKHÉ?</summary><p>Para quem vai fazer o ENEM e os vestibulares, de Medicina a qualquer outro curso, e sente que estuda muito, mas a nota não acompanha.</p></details>
           <details><summary>A ARKHÉ substitui o cursinho?</summary><p>Não. O cursinho ensina a matéria. A ARKHÉ treina a outra parte da aprovação: metodologia de estudo, revisão, cronograma, constância, foco e controle da ansiedade. Os dois se complementam.</p></details>
           <details><summary>Preciso ter base prévia para começar?</summary><p>Não. Você começa do ponto em que está, seja no primeiro ano de preparação ou depois de anos de cursinho. As aulas são curtas e têm algo para aplicar na mesma semana.</p></details>
@@ -487,53 +408,47 @@
     </section>
 
     <!-- COMUNIDADE -->
-    <section class="sec sec-community shell">
-      <div class="wrap comm">
-        <span class="mark mark-lg" aria-hidden="true"></span>
-        <div><h2 class="h3">Ainda não é a hora de <b>entrar?</b></h2><p>Entre na comunidade da Iceberg: um espaço de estudos com dicas, app gratuito e materiais exclusivos, para tirar dúvidas, trocar experiências e manter o ritmo junto com outros estudantes. E quem está na comunidade tem cupom de 10% na ARKHÉ.</p></div>
-        <a href="https://wa.me/5516997154385" target="_blank" rel="noopener" class="btn btn-outline btn-md">Entrar na comunidade gratuita <i class="ar">→</i></a>
+    <section class="blk blk-tint comm-blk">
+      <div class="g">
+        <div class="side"><h2 class="h-s">Ainda não é a hora de entrar?</h2></div>
+        <div class="main">
+          <p class="lead">Entre na comunidade da Iceberg: um espaço de estudos com dicas, app gratuito e materiais exclusivos, para tirar dúvidas, trocar experiências e manter o ritmo junto com outros estudantes. E quem está na comunidade tem cupom de 10% na ARKHÉ.</p>
+          <a href="https://wa.me/5516997154385" target="_blank" rel="noopener" class="btn btn-ghost btn-md">Entrar na comunidade gratuita</a>
+        </div>
       </div>
     </section>
 
     <!-- CTA FINAL -->
-    <section class="sec sec-cta shell">
-      <span class="wm wm-big" aria-hidden="true"></span>
-      <div class="wrap center">
-        <h2 class="cta-h">O ano de prova é longo.<br /><b>Treine a outra metade desde o começo.</b></h2>
-        <p>A ARKHÉ treina você nas 6 ferramentas, com<br />mentoria ao vivo até o ENEM e os vestibulares.</p>
-        <a href="https://pay.hotmart.com/W104561363R?off=m2tmzzrt&amp;hotfeature=51&amp;_hi=eyJjaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJiaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJzaWQiOiIyNWI2Nzk2NTc5MzY0ZjMzYjEyZDE4MzZlYWM2ODVmNiJ9.1774665343636&amp;bid=1774665344939" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Entrar na ARKHÉ <i class="ar">→</i></a>
-        <small class="cta-seal"><i class="shield w"></i>Garantia de 7 dias</small>
-      </div>
-    </section>
-
-    <!-- INICIATIVA -->
-    <section class="sec sec-sky shell about">
-      <div class="wrap about-in">
-        <span class="stamp" aria-hidden="true"></span>
-        <div><small>Uma iniciativa da</small><h2 class="h2 mid"><b>Iceberg Educação</b></h2><p>A Iceberg Educação é um ecossistema de treinamento e mentoria com milhares de estudantes que se preparam para o ENEM e os vestibulares, focado na parte da aprovação que nenhum livro ensina.</p></div>
+    <section class="blk final">
+      <div class="g">
+        <div class="side"><h2>O ano de prova é longo. Treine a outra metade desde o começo.</h2></div>
+        <div class="main">
+          <p class="lead big">A ARKHÉ treina você nas 6 ferramentas, com mentoria ao vivo até o ENEM e os vestibulares.</p>
+          <div class="cta-row"><a href="https://pay.hotmart.com/W104561363R?off=m2tmzzrt&amp;hotfeature=51&amp;_hi=eyJjaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJiaWQiOiIxNzczMTY1NzA2NTcwMjc0OTY3MjQ5MDQzNzMyNzAiLCJzaWQiOiIyNWI2Nzk2NTc5MzY0ZjMzYjEyZDE4MzZlYWM2ODVmNiJ9.1774665343636&amp;bid=1774665344939" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Entrar na ARKHÉ <i class="ar">→</i></a><span class="seal"><i class="shield"></i>Garantia de 7 dias</span></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer shell">
-    <div class="wrap">
-      <div class="f-top">
-        <a href="#topo" class="brand brand-w" aria-label="ARKHÉ da Iceberg Educação"><span class="brand-name">ARKHÉ</span><span class="brand-da">da</span><span class="brand-logo" aria-hidden="true"></span></a>
-        <div class="f-cols">
-          <div><b>Navegação</b><a href="#como-funciona">Como funciona</a><a href="#ferramentas">Ferramentas</a><a href="#matrix">Matrix</a><a href="#mentores">Mentores</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></div>
-          <div><b>Contato</b><a href="https://instagram.com/icebergeducacao" target="_blank" rel="noopener">Instagram @icebergeducacao</a><a href="https://wa.me/5516997154385" target="_blank" rel="noopener">WhatsApp (16) 99715-4385</a></div>
-        </div>
+  <footer class="foot">
+    <div class="g">
+      <div class="side">
+        <a href="#topo" class="brand" aria-label="ARKHÉ da Iceberg Educação"><span class="brand-name">ARKHÉ</span><span class="brand-da">da</span><span class="brand-logo" aria-hidden="true"></span></a>
+        <p class="about">A Iceberg Educação é um ecossistema de treinamento e mentoria com milhares de estudantes que se preparam para o ENEM e os vestibulares, focado na parte da aprovação que nenhum livro ensina.</p>
       </div>
-      <div class="f-bot">
-        <span>© 2027 Iceberg Educação · CNPJ 65.189.378/0001-20</span>
-        <span class="f-links"><a href="#" >Política de Privacidade</a><a href="#">Termos de Uso</a><a href="https://creativecodexstudio.netlify.app/" target="_blank" rel="noopener">Site por Creative Codex Studio</a></span>
+      <div class="main f-cols">
+        <div><b>Navegação</b><a href="#como-funciona">Como funciona</a><a href="#ferramentas">Ferramentas</a><a href="#matrix">Matrix</a><a href="#mentores">Mentores</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></div>
+        <div><b>Contato</b><a href="https://instagram.com/icebergeducacao" target="_blank" rel="noopener">Instagram @icebergeducacao</a><a href="https://wa.me/5516997154385" target="_blank" rel="noopener">WhatsApp (16) 99715-4385</a></div>
       </div>
-      <div class="f-word" aria-hidden="true">ARKHÉ</div>
+    </div>
+    <div class="g f-bot">
+      <span>© 2027 Iceberg Educação. CNPJ 65.189.378/0001-20</span>
+      <span class="f-links"><a href="#">Política de Privacidade</a><a href="#">Termos de Uso</a><a href="https://creativecodexstudio.netlify.app/" target="_blank" rel="noopener">Site por Creative Codex Studio</a></span>
     </div>
   </footer>
 
   <a href="https://wa.me/5516997154385" target="_blank" rel="noopener" class="chat-fab" aria-label="Dúvidas? Fale com a gente"><i><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></i><span>Dúvidas? Fale com a gente</span></a>
 
-  <script src="js/main.js?v=20261217c"></script>
+  <script src="js/main.js?v=20261217d"></script>
 </body>
 </html>
