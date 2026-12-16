@@ -376,3 +376,18 @@ html.intro-lock{overflow:hidden}
   .hero-people span{font-size:.8rem}
   .f1{left:3%;top:4%}.f3{display:none}.f2{right:3%;top:22%;bottom:auto;transform-origin:right top}
 }
+
+/* navbar com mais presença */
+.nav-wrap{margin-bottom:0;background:#fff;box-shadow:0 1px 0 var(--hl),0 14px 34px -26px rgba(10,55,134,.5)}
+.nav{padding:16px 32px;background:#fff!important;border-bottom:0!important;gap:28px}
+.nav.scrolled{padding:12px 32px}
+.nav{transition:padding .25s}
+.brand-name{font-size:1.6rem}.brand-da{font-size:.8rem}.brand-logo{width:118px;height:42px}
+.nav-links{gap:4px}
+.nav-links a{font-size:1rem;font-weight:500;color:var(--navy);padding:10px 16px}
+.nav-links a.on{background:#e4efff;color:var(--blue2);font-weight:600}
+.nav-aluno{font-size:.98rem;color:var(--navy)}
+.nav-cta .btn{padding:13px 24px;font-size:.96rem}
+.nav-progress{height:3px}
+.hero{padding:96px 0 72px}
+@media(max-width:720px){.nav{padding:12px 16px;gap:8px}.nav.scrolled{padding:10px 16px}.brand-name{font-size:1.3rem}.brand-logo{width:84px;height:30px}.hero{padding:56px 0 44px}.hero.shell{margin:0}}
