@@ -212,7 +212,7 @@
   var spin = new THREE.Group();      // rotação 360°
   root.add(spin);
   scene.add(root);
-  spin.scale.setScalar(narrow ? 1.18 : 1.32);   // cérebro maior que o raio das órbitas ao redor
+  spin.scale.setScalar(narrow ? 1.12 : 1.18);   // cérebro maior que o raio das órbitas ao redor
 
   var uniforms = { uTime: { value: 0 }, uCam: { value: 6 } };
 
@@ -265,11 +265,11 @@
     '    vec3 body = mix(deep, mid, pow(diff, 1.3));',
     '    col = body * (1.0 - 0.62 * groove);',
     '    col += mid * 0.35 * fres + ice * (0.30 * fres + 0.95 * spec * (1.0 - 0.6 * groove));',
-    '    col += orange * (0.8 * spec2 + 0.55 * fres * max(dot(N, L2), 0.0) + 0.22 * groove * max(dot(N, L2), 0.0));',
-    '    col += mix(ice, vec3(1.0), 0.35) * pl * (0.3 + 2.1 * groove);',
+    '    col += orange * 0.28 * spec2;',
+    '    col += mix(ice, vec3(1.0), 0.35) * pl * (0.25 + 1.5 * groove);',
     '    alpha = (0.34 + 0.20 * diff + 0.42 * fres + 0.55 * spec + 0.25 * spec2 + 0.40 * pl * (0.2 + 1.3 * groove)) * far;',
     '  }',
-    '  gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));',
+    '  gl_FragColor = vec4(col * 0.78, clamp(alpha * 0.86, 0.0, 1.0));',
     '}'
   ].join('\n');
 
@@ -312,7 +312,7 @@
   ].join('\n');
   var PFRAG = [
     'varying float vA; varying vec3 vC;',
-    'void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d); gl_FragColor = vec4(vC, a * a * vA * 0.85); }'
+    'void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d); gl_FragColor = vec4(vC, a * a * vA * 0.55); }'
   ].join('\n');
   var particles = new THREE.Points(pg, new THREE.ShaderMaterial({
     uniforms: PUNI, vertexShader: PVERT, fragmentShader: PFRAG,
@@ -338,8 +338,8 @@
     holder.userData.bead = bead;
     return holder;
   }
-  var orbA = orbit(1.62, 0x4fb4e8, 0.42, 1.05, 0.30);
-  var orbB = orbit(1.40, 0xff8a2a, 0.62, 1.9, -0.55);
+  var orbA = orbit(1.62, 0x4fb4e8, 0.16, 1.05, 0.30);
+  var orbB = orbit(1.40, 0xff8a2a, 0.26, 1.9, -0.55);
   if (narrow) { orbA.scale.setScalar(0.8); orbB.scale.setScalar(0.8); particles.scale.setScalar(0.78); }
   root.add(orbA); root.add(orbB);
 
@@ -434,7 +434,7 @@
     spin.rotation.y = yaw + curPX * 0.35;
     root.rotation.x = 0.16 + curPY * 0.14;
     root.rotation.z = Math.sin(clock * 0.45) * 0.03;
-    root.position.y = Math.sin(clock * 0.8) * 0.07;
+    root.position.y = Math.sin(clock * 0.7) * 0.04;
     particles.rotation.y = clock * 0.025; particles.rotation.x = Math.sin(clock * 0.07) * 0.1;
     orbA.rotation.y = clock * 0.10; orbB.rotation.y = -clock * 0.13;
     orbA.userData.bead.rotation.y = clock * 0.55; orbB.userData.bead.rotation.y = -clock * 0.7;
