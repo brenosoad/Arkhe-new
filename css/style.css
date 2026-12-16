@@ -391,3 +391,16 @@ html.intro-lock{overflow:hidden}
 .nav-progress{height:3px}
 .hero{padding:96px 0 72px}
 @media(max-width:720px){.nav{padding:12px 16px;gap:8px}.nav.scrolled{padding:10px 16px}.brand-name{font-size:1.3rem}.brand-logo{width:84px;height:30px}.hero{padding:56px 0 44px}.hero.shell{margin:0}}
+
+/* hero mais compacto */
+.hero{padding:52px 0 52px}
+.hero-title{font-size:clamp(2.2rem,4.4vw,3.5rem);margin:18px 0 16px}
+.hero-desc{font-size:1.02rem;margin-bottom:22px;max-width:660px}
+.hero .btn-lg{padding:14px 24px;font-size:.96rem}
+.ticks{margin-top:16px}
+.hero-card{height:min(330px,46vw);margin-top:36px;max-width:780px}
+.phone-hero{width:min(158px,21%);bottom:-10%;right:6%}
+.f1{top:8%}.f3{top:34%}.f2{right:34%;top:12%}
+.hero-people img{width:72px;height:72px}.hero-people span{font-size:.86rem}
+.marquee{padding:14px 0}.marquee-track span{font-size:1.1rem}
+@media(max-width:720px){.hero{padding:40px 0 36px}.hero-card{min-height:400px;margin-top:28px}.hero-title{font-size:2.3rem}}
