@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 290" width="260" height="290">
+<defs>
+<filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="s"><feGaussianBlur stdDeviation="1.1"/></filter>
+<radialGradient id="f" cx="0" cy="0" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0A3E96" stop-opacity=".75"/><stop offset=".6" stop-color="#0A4FC0" stop-opacity=".55"/><stop offset="1" stop-color="#1E7BFF" stop-opacity=".9"/></radialGradient>
+</defs>
+<path d="M0 0H216C122 52 40 132 0 236Z" fill="url(#f)" opacity=".85"/>
+<path d="M216 0C122 52 40 132 0 236" fill="none" stroke="#2F8CFF" stroke-width="16" filter="url(#b)" opacity=".85"/>
+<path d="M216 0C122 52 40 132 0 236" fill="none" stroke="#7FC0FF" stroke-width="2" filter="url(#s)"/>
+</svg>

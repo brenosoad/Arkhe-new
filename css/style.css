@@ -1011,3 +1011,20 @@ html.intro-lock { overflow: hidden; }
   content: ""; position: absolute; left: 18%; right: 8%; bottom: -2%; height: 5%; pointer-events: none; z-index: -1;
   background: radial-gradient(closest-side, rgba(50, 150, 255, .28), transparent); filter: blur(10px);
 }
+
+/* ---------- Fundo do hero idêntico ao modelo ---------- */
+#hero {
+  background:
+    radial-gradient(38% 80% at 0% 62%, rgba(0, 48, 120, .42), transparent 72%),
+    radial-gradient(60% 46% at 72% 104%, rgba(0, 70, 170, .42), transparent 70%),
+    radial-gradient(45% 55% at 66% 40%, rgba(0, 40, 95, .30), transparent 74%),
+    #010B16;
+}
+.hero-bg-grid {
+  display: block;
+  background:
+    url("../assets/images/hero-bg-tl.svg") 0 0 / clamp(190px, 15vw, 300px) auto no-repeat,
+    url("../assets/images/hero-bg-br.svg") 100% 100% / clamp(300px, 23.3vw, 480px) auto no-repeat,
+    radial-gradient(34% 3% at 72% 79%, rgba(40, 140, 255, .3), transparent 80%);
+}
+.hero-bg-grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
