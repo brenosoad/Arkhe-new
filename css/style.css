@@ -334,3 +334,24 @@ body{background:#fff}
   .pv strong{font-size:4rem}.chat-fab span{display:none}.chat-fab{padding:7px}.final{padding:80px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ═══ Animação de abertura (iceberg se formando) ═══ */
+html.intro-lock{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;overflow:hidden;background:#eef5ff;pointer-events:all;animation:introCurtain .85s cubic-bezier(.76,0,.24,1) 2.35s forwards}
+.intro-glow{position:absolute;width:70vmax;height:70vmax;left:50%;top:50%;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(79,168,255,.35),transparent 66%);opacity:0;animation:introFade 1.4s ease .1s forwards}
+.intro-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;animation:introInnerOut .4s ease 2.1s forwards}
+.intro-mark{width:min(240px,54vw);height:auto;overflow:visible}
+.ib-outline{stroke-dasharray:1;stroke-dashoffset:1;animation:ibDraw .95s cubic-bezier(.65,0,.35,1) .1s forwards,ibOutlineOut .5s ease 1.05s forwards}
+.ib-s{transform-box:fill-box;transform:scaleY(0);animation:ibGrow .4s cubic-bezier(.3,.7,.2,1) forwards;animation-delay:calc(.4s + var(--i) * .04s);shape-rendering:crispEdges}
+.ib-up{transform-origin:50% 100%}.ib-dn{transform-origin:50% 0}
+.intro-word{display:block;width:min(300px,68vw);aspect-ratio:900/313;background:var(--blue);-webkit-mask:url(../assets/images/iceberg-wordmark.png) center/contain no-repeat;mask:url(../assets/images/iceberg-wordmark.png) center/contain no-repeat;clip-path:inset(0 100% 0 0);opacity:.01;animation:introWord .75s cubic-bezier(.65,0,.35,1) 1.2s forwards}
+.intro-tag{font:600 .8rem/1 Inter,sans-serif;letter-spacing:.2em;color:var(--blue2);opacity:0;transform:translateY(8px);animation:introTag .6s ease 1.5s forwards}
+@keyframes introFade{to{opacity:1}}
+@keyframes ibDraw{to{stroke-dashoffset:0}}
+@keyframes ibOutlineOut{to{opacity:0}}
+@keyframes ibGrow{to{transform:scaleY(1)}}
+@keyframes introWord{to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes introTag{to{opacity:1;transform:none}}
+@keyframes introInnerOut{to{opacity:0;transform:translateY(-14px) scale(.98)}}
+@keyframes introCurtain{0%{clip-path:inset(0 0 0 0)}99%{clip-path:inset(0 0 100% 0);visibility:visible}100%{clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}html.intro-lock{overflow:auto}}

@@ -1,5 +1,14 @@
 /* ARKHÉ · Turma 2027 — Creative Codex Studio */
 (() => {
+  /* abertura: libera a rolagem quando a cortina sobe */
+  const introEl = document.getElementById('intro');
+  if (introEl) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { introEl.remove(); document.documentElement.classList.remove('intro-lock'); }
+    else {
+      setTimeout(() => document.documentElement.classList.remove('intro-lock'), 2500);
+      setTimeout(() => introEl.remove(), 3300);
+    }
+  }
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
