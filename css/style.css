@@ -901,3 +901,104 @@ html.intro-lock { overflow: hidden; }
 .hero-btns .btn-primary:hover { background: var(--accent-2); box-shadow: none; transform: translateY(-1px); filter: none; }
 .hero-btns .btn-secondary { padding: 14px 26px; font-size: .95rem; background: transparent; border-color: rgba(255, 255, 255, .16); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .hero-btns .btn-secondary:hover { background: rgba(255, 255, 255, .05); transform: translateY(-1px); }
+
+/* ---------- Hero v6: layout do modelo ---------- */
+#hero {
+  background:
+    radial-gradient(50% 60% at 82% 92%, rgba(0, 90, 220, .28), transparent 70%),
+    radial-gradient(55% 55% at 70% 30%, rgba(10, 50, 120, .28), transparent 72%),
+    #030814;
+}
+.hero-bg-grid { display: block; }
+#navbar { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#navbar.scrolled { background: rgba(3, 8, 20, .86); border-bottom-color: rgba(255, 255, 255, .07); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.nav-links a { color: rgba(255, 255, 255, .92); font-size: .92rem; }
+.nav-links a:hover { color: var(--accent-2); }
+.hero-logo-wrapper { display: none; }
+.hero-container { grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.hero-title {
+  font-size: clamp(4.6rem, 10.6vw, 8.6rem); font-weight: 800; line-height: .92; letter-spacing: -.055em;
+  background: none; -webkit-text-fill-color: #fff; color: #fff;
+}
+.hero-subtitle-line {
+  margin-top: 14px; font-size: clamp(1.55rem, 3.1vw, 2.45rem); font-weight: 700; letter-spacing: -.03em;
+  -webkit-text-fill-color: var(--accent); color: var(--accent);
+}
+.hero-desc { max-width: 580px; margin-top: 28px; font-size: 1.12rem; line-height: 1.5; color: rgba(255, 255, 255, .88); }
+.hero-desc strong { color: #fff; font-weight: 700; }
+.hero-btns { gap: 26px; align-items: center; margin-top: 34px; }
+.hero-btns .btn-primary { padding: 18px 32px; font-size: 1.05rem; font-weight: 700; box-shadow: 0 12px 30px -12px rgba(255, 122, 0, .7); }
+.hero-btns .btn-primary:hover { box-shadow: 0 16px 34px -12px rgba(255, 122, 0, .8); }
+.hero-btns .btn-secondary {
+  padding: 8px 2px 9px; border: 0; border-bottom: 2px solid var(--accent); border-radius: 0;
+  background: none; font-weight: 600; font-size: 1.02rem; color: #fff;
+}
+.hero-btns .btn-secondary:hover { background: none; transform: none; color: var(--accent-2); }
+.hero-meta { justify-content: flex-start; margin-top: 30px; padding-top: 0; border-top: 0; }
+.hero-stats { display: none; }
+.hero-seals { flex-wrap: nowrap; gap: 0; }
+.seal {
+  gap: 12px; padding: 4px 24px; max-width: 190px; font-size: .95rem; line-height: 1.25; color: rgba(255, 255, 255, .88);
+  border-right: 1px solid rgba(255, 255, 255, .18);
+}
+.seal:first-child { padding-left: 0; }
+.seal:last-child { border-right: 0; }
+.seal i { color: var(--accent); font-size: 1.7rem; flex: none; }
+.hero-right { justify-content: flex-end; margin-right: -3%; }
+.hero-img-wrapper { width: min(640px, 100%); }
+.hero-img-glow { background: radial-gradient(closest-side, rgba(20, 110, 255, .3), transparent 72%); }
+.hero-3d::after { background: radial-gradient(closest-side, rgba(40, 150, 255, .5), rgba(255, 138, 42, .18) 62%, transparent); }
+@media (max-width: 1080px) {
+  .hero-container { grid-template-columns: 1fr; }
+  .hero-right { justify-content: center; margin-right: 0; }
+  .hero-img-wrapper { width: min(420px, 100%); }
+}
+@media (max-width: 720px) {
+  .hero-btns { gap: 18px; }
+  .hero-btns .btn-primary { width: 100%; }
+  .hero-btns .btn-secondary { width: auto; }
+  .hero-seals { flex-wrap: wrap; gap: 14px 0; }
+  .seal { padding: 4px 16px; max-width: none; }
+  .seal i { font-size: 1.4rem; }
+}
+
+/* ---------- Cérebro (imagem animada) ---------- */
+.hero-img-wrapper { aspect-ratio: auto; width: min(660px, 100%); }
+.hero-brain { position: relative; width: 100%; aspect-ratio: 1173 / 1018; }
+.brain-art { position: absolute; inset: 0; z-index: 2; animation: brainFloat 9s ease-in-out infinite; }
+.brain-img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 0; animation: brainGlow 6s ease-in-out infinite; }
+.brain-shine {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .75;
+  -webkit-mask: url("../assets/images/cerebro.webp") center / 100% 100% no-repeat; mask: url("../assets/images/cerebro.webp") center / 100% 100% no-repeat;
+  background: linear-gradient(105deg, transparent 38%, rgba(150, 215, 255, .55) 49%, rgba(255, 255, 255, .7) 50%, rgba(150, 215, 255, .55) 51%, transparent 62%) 0 0 / 260% 100% no-repeat;
+  animation: brainSweep 7s ease-in-out infinite;
+}
+.brain-orbits { position: absolute; left: -9%; top: -10%; width: 118%; height: 118%; z-index: 1; pointer-events: none; overflow: visible; }
+.orb { stroke-dasharray: 1400 400; animation: orbDash 26s linear infinite; }
+.orb-b { animation-duration: 38s; animation-direction: reverse; opacity: .6; }
+.brain-dots {
+  position: absolute; inset: -8%; z-index: 3; pointer-events: none;
+  background:
+    radial-gradient(2px 2px at 12% 30%, #8fd4ff 60%, transparent 62%), radial-gradient(1.5px 1.5px at 22% 70%, #fff 60%, transparent 62%),
+    radial-gradient(2px 2px at 38% 12%, #ffb066 60%, transparent 62%), radial-gradient(1.5px 1.5px at 56% 88%, #8fd4ff 60%, transparent 62%),
+    radial-gradient(2px 2px at 78% 16%, #fff 60%, transparent 62%), radial-gradient(2px 2px at 90% 48%, #8fd4ff 60%, transparent 62%),
+    radial-gradient(1.5px 1.5px at 84% 80%, #ffb066 60%, transparent 62%), radial-gradient(1.5px 1.5px at 8% 52%, #fff 60%, transparent 62%);
+  animation: dotsTwinkle 5s ease-in-out infinite;
+}
+.brain-floor {
+  position: absolute; left: 14%; right: 6%; bottom: -3%; height: 11%; z-index: 0; pointer-events: none; filter: blur(14px);
+  background: radial-gradient(closest-side, rgba(40, 150, 255, .5), rgba(255, 138, 42, .18) 60%, transparent);
+  animation: floorPulse 6s ease-in-out infinite;
+}
+@keyframes brainFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(.5deg); } }
+@keyframes brainGlow { 0%, 100% { filter: drop-shadow(0 0 22px rgba(30, 120, 255, .28)); } 50% { filter: drop-shadow(0 0 40px rgba(40, 140, 255, .5)); } }
+@keyframes brainSweep { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
+@keyframes orbDash { to { stroke-dashoffset: -1800; } }
+@keyframes dotsTwinkle { 0%, 100% { opacity: .35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+@keyframes floorPulse { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+@media (max-width: 1080px) { .hero-img-wrapper { width: min(440px, 100%); } }
+@media (prefers-reduced-motion: reduce) { .brain-art, .brain-img, .brain-shine, .orb, .brain-dots, .brain-floor { animation: none; } .brain-shine { opacity: 0; } }
+.brain-orbits { filter: drop-shadow(0 0 6px rgba(255, 138, 42, .55)); }
+.orb-o { stroke-width: 3.2; }
+.orb-b { opacity: .9; stroke-width: 2.2; }
+@media (max-width: 1080px) { .hero-right { margin-top: 28px; } .hero-btns .btn-secondary { align-self: center; } }

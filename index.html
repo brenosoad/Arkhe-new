@@ -40,7 +40,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css?v=20261216h" />  <!-- Canonical (troque pelo domínio final) -->
+  <link rel="stylesheet" href="css/style.css?v=20261216j" />  <!-- Canonical (troque pelo domínio final) -->
   <link rel="canonical" href="https://icebergeducacao.com.br/" />
 
   <!-- Dados estruturados (JSON-LD) — troque a URL pelo domínio final -->
@@ -249,7 +249,7 @@
 
         <div class="hero-btns">
           <a href="#metodo" class="btn-primary">
-            <i class="fas fa-chevron-down"></i> Conhecer o Método
+            Conhecer o Método <i class="fas fa-arrow-right"></i>
           </a>
           <a href="#oferta" class="btn-secondary">
             Ver preço e condições
@@ -262,8 +262,21 @@
       <div class="hero-right" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
         <div class="hero-img-wrapper">
           <div class="hero-img-glow"></div>
-          <div class="hero-3d" id="heroBrain" role="img" aria-label="Cérebro humano em 3D, girando lentamente">
-            <img src="assets/images/iceberg-hero.png" alt="ARKHÉ – A Origem da Sua Aprovação" class="hero-img" />
+          <div class="hero-brain" id="heroBrain">
+            <svg class="brain-orbits" viewBox="0 0 800 700" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="orbO" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8A2A" stop-opacity="0"/><stop offset=".45" stop-color="#FF8A2A"/><stop offset="1" stop-color="#FFB066" stop-opacity=".2"/></linearGradient>
+                <linearGradient id="orbB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4FB4E8" stop-opacity=".1"/><stop offset=".5" stop-color="#4FB4E8"/><stop offset="1" stop-color="#4FB4E8" stop-opacity="0"/></linearGradient>
+              </defs>
+              <ellipse class="orb orb-b" cx="400" cy="350" rx="372" ry="150" transform="rotate(16 400 350)" fill="none" stroke="url(#orbB)" stroke-width="1.6"/>
+              <ellipse class="orb orb-o" cx="400" cy="350" rx="352" ry="128" transform="rotate(-20 400 350)" fill="none" stroke="url(#orbO)" stroke-width="2.4"/>
+            </svg>
+            <div class="brain-art">
+              <img src="assets/images/cerebro.webp" alt="Cérebro humano em azul com destaques em laranja" class="brain-img" width="1173" height="1018" decoding="async" fetchpriority="high" />
+              <span class="brain-shine" aria-hidden="true"></span>
+            </div>
+            <span class="brain-dots" aria-hidden="true"></span>
+            <span class="brain-floor" aria-hidden="true"></span>
           </div>
         </div>
       </div>
@@ -271,9 +284,9 @@
       <!-- Benefícios + indicadores -->
       <div class="hero-meta" data-aos="fade-up" data-aos-delay="250">
         <ul class="hero-seals">
-          <li class="seal"><i class="fas fa-shield-halved"></i> Garantia 7 dias</li>
-          <li class="seal"><i class="fas fa-calendar-check"></i> Acesso de 12 meses</li>
-          <li class="seal"><i class="fas fa-users"></i> Comunidade exclusiva</li>
+          <li class="seal"><i class="fas fa-shield-halved"></i><span>Garantia de 7 dias</span></li>
+          <li class="seal"><i class="fas fa-calendar-check"></i><span>Acesso de 12 meses</span></li>
+          <li class="seal"><i class="fas fa-users"></i><span>Comunidade exclusiva</span></li>
         </ul>
         <div class="hero-stats">
           <div class="ps-item"><strong data-count="500" data-suffix="+">500+</strong><span>estudantes</span></div>
@@ -991,8 +1004,6 @@
   <!-- AOS -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
   <!-- Custom JS -->
-  <script src="js/main.js?v=20261216h"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="js/brain3d.js?v=20261216h" defer></script>
+  <script src="js/main.js?v=20261216j"></script>
 </body>
 </html>
