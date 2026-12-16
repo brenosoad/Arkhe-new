@@ -57,3 +57,19 @@
     card.innerHTML = `<iframe src="${src}" title="Apresentação da ARKHÉ" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe>`;
   });
 })();
+
+/* revelar ao rolar */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const sel = '.blk .side, .blk .main > *, .tool, .row, .mentor, .receipt, .offer, .faq-item, .statement, .cta-h, .cta-row';
+  const els = [...document.querySelectorAll(sel)].filter(e => !e.closest('.hero') && !e.closest('#intro') && !e.closest('.rv'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(e => {
+    const sib = e.parentElement ? [...e.parentElement.children].indexOf(e) : 0;
+    e.style.setProperty('--rd', Math.min(sib, 6) * 0.07 + 's');
+    e.classList.add('rv');
+    io.observe(e);
+  });
+})();
