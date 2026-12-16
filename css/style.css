@@ -561,3 +561,86 @@ html.intro-lock{overflow:hidden}
 .tools.go #bergDots circle{transform-box:fill-box;transform-origin:center;animation:bergPop .5s cubic-bezier(.3,.8,.3,1) backwards}
 .tools.go #bergDots circle:nth-child(1){animation-delay:.1s}.tools.go #bergDots circle:nth-child(2){animation-delay:.28s}.tools.go #bergDots circle:nth-child(3){animation-delay:.46s}.tools.go #bergDots circle:nth-child(4){animation-delay:.64s}.tools.go #bergDots circle:nth-child(5){animation-delay:.82s}.tools.go #bergDots circle:nth-child(6){animation-delay:1s}
 @media(prefers-reduced-motion:reduce){.js-anim .a-line{stroke-dasharray:none;stroke-dashoffset:0}.js-anim .a-area,.js-anim .a-dot{opacity:1}.js-anim .tools:not(.go) #bergDots circle{opacity:.5}.js-anim .bars u{transform:none}.go *{animation:none!important}}
+
+/* ===== reformulação das seções (estilo do hero) ===== */
+:root{--panel-sh:0 34px 70px -40px rgba(10,55,134,.45),0 2px 0 rgba(255,255,255,.8) inset;--hl2:#dfeafb}
+.blk{border-top:0;padding:120px 0;overflow:clip}
+.blk>.g{position:relative;z-index:1}
+.blk-white{background:linear-gradient(180deg,#fff 0%,#f6faff 100%)}
+.blk-tint{background:radial-gradient(38% 50% at 0% 10%,#d4e8ff 0%,transparent 70%),radial-gradient(34% 45% at 100% 90%,#d9e8ff 0%,transparent 70%),linear-gradient(180deg,#eaf3ff 0%,#f4f8ff 100%)}
+/* iceberg ao fundo de seções alternadas */
+.blk-tint::before,#como-funciona::before,#matrix::before{content:"";position:absolute;width:640px;aspect-ratio:1;right:-120px;top:50%;transform:translateY(-50%);background:linear-gradient(180deg,rgba(26,116,236,.10),rgba(10,63,158,.03));-webkit-mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat;mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat;pointer-events:none;z-index:0}
+#como-funciona::before{right:auto;left:-180px}
+.blk-tint::before{right:-160px}
+/* grade sutil como no hero */
+.blk-white::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(26,116,236,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(26,116,236,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask:linear-gradient(180deg,#000,transparent 70%);mask:linear-gradient(180deg,#000,transparent 70%);pointer-events:none;z-index:0}
+.side h2{font-size:clamp(2.1rem,3.4vw,3.1rem);line-height:1.04}
+.side h2::before{content:"";display:block;width:44px;height:5px;border-radius:99px;background:linear-gradient(90deg,#1a74ec,#78bbff);margin-bottom:22px}
+.g{max-width:1280px}
+/* painéis brancos */
+.main>ol.flow,.faq,.mentor,.figs figure{background:#fff;border:1px solid var(--hl2);border-radius:28px;box-shadow:var(--panel-sh)}
+.flow{padding:10px 40px}
+.flow li{padding:34px 0;border-top:1px solid var(--hl2)}
+.flow li:first-child{border-top:0}
+.flow .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(160deg,#2a7cf0,#0a3f9e);color:#fff!important;font-size:1.25rem;font-weight:700;box-shadow:0 14px 24px -12px rgba(10,63,158,.7)}
+.flow li{grid-template-columns:84px 1fr}
+.flow h3{font-size:1.45rem}
+.cta-row{margin-top:30px}
+.faq{padding:8px 36px}
+.faq details{border-top:1px solid var(--hl2)}.faq details:first-child{border-top:0}
+.faq summary{padding:24px 0}
+.faq summary::after{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#eaf3ff;font-size:1.3rem}
+.faq details[open] summary::after{background:#1a74ec;color:#fff}
+/* identifica: itens em painel único */
+#identifica .main{background:#fff;border:1px solid var(--hl2);border-radius:28px;box-shadow:var(--panel-sh);padding:6px 40px}
+#identifica .main>*{border-top:1px solid var(--hl2)}
+#identifica .main>*:first-child{border-top:0}
+/* vídeo */
+.video{border-radius:28px;background:radial-gradient(60% 70% at 30% 0%,#5aaeff,transparent 60%),linear-gradient(160deg,#1a74ec,#0a3f9e 70%,#08296f);box-shadow:0 40px 80px -36px rgba(10,55,134,.7);overflow:hidden}
+.video::before{content:"";position:absolute;width:62%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.1);-webkit-mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat;mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat}
+.play{position:relative;width:88px;height:88px;box-shadow:0 20px 40px -16px rgba(0,20,70,.6)}
+.play::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.video-cap{margin-top:20px}
+/* ferramentas */
+.berg svg{border-radius:28px;box-shadow:var(--panel-sh)}
+.tools{background:#fff;border:1px solid var(--hl2);border-radius:28px;box-shadow:var(--panel-sh);padding:8px 28px}
+.tools li:first-child{border-top:0}.tools li{border-top:1px solid var(--hl2)}
+.tool{border-radius:14px}
+.tool.on{background:linear-gradient(90deg,#eaf3ff,transparent);border-left-color:var(--blue)}
+/* módulos */
+.main:has(.syl){background:#fff;border:1px solid var(--hl2);border-radius:28px;box-shadow:var(--panel-sh);padding:30px 36px}
+.syl thead th{border-bottom:1px solid var(--hl2)}
+.syl th[scope=row] b{display:block;width:fit-content;background:#eaf3ff;padding:3px 9px;border-radius:99px;margin-bottom:8px}
+/* matrix */
+.figs figure{padding:26px}
+/* mentores */
+.mentor{padding:28px;gap:32px;margin-bottom:22px;grid-template-columns:210px 1fr;border-top:1px solid var(--hl2)!important}
+.mentor img{border-radius:20px;filter:none}
+/* planos */
+.offer{border-radius:28px;overflow:hidden;box-shadow:var(--panel-sh);border:1px solid var(--hl2)}
+.receipt{border:0;border-radius:0;background:#fff}
+.offer>.price,.offer>div:last-child,.offer>aside{background:radial-gradient(70% 60% at 20% 0%,#4f9cf5,transparent 60%),linear-gradient(160deg,#1a74ec,#0a3f9e 75%,#08296f)!important}
+/* cta final e rodapé */
+.final{background:radial-gradient(40% 60% at 90% 10%,#1d5fc9 0%,transparent 70%),linear-gradient(160deg,#0a3a96,#08296f 70%,#061d52);padding:130px 0;position:relative;overflow:clip}
+.final::before{content:"";position:absolute;width:720px;aspect-ratio:1;right:-80px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.07);-webkit-mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat;mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat}
+.final .g{grid-template-columns:1fr;gap:30px;align-items:start}
+.final .side h2{color:#fff;font-size:clamp(2.4rem,4.6vw,4rem);max-width:15ch}
+.final .side h2::before{background:linear-gradient(90deg,#78bbff,#fff)}
+.final .lead.big{color:#d6e6ff}
+.final .btn-primary{background:#fff;color:var(--navy);box-shadow:0 18px 36px -16px rgba(0,0,0,.6)}
+.final .seal{color:#d6e6ff}
+.final .shield{background-color:#9cc6ff}
+.foot{border-top:0;background:#f4f8ff}
+@media(max-width:960px){
+.blk{padding:76px 0}.g{gap:28px}
+.flow,.faq,#identifica .main,.main:has(.syl){padding-left:20px;padding-right:20px}
+.flow li{grid-template-columns:60px 1fr}.flow .n{width:44px;height:44px}
+.mentor{grid-template-columns:1fr}
+.final{padding:90px 0}.final::before{width:420px;right:-120px}
+.blk-tint::before,#como-funciona::before,#matrix::before{width:380px}
+}
+@media(prefers-reduced-motion:reduce){.play::before{animation:none}}
+.side{align-self:start}
+.row:first-child,.mentor:first-of-type,.faq details:first-child,.flow li:first-child,.tools li:first-child{border-top-color:transparent!important}
+.mentor{border-top:1px solid var(--hl2)!important}
