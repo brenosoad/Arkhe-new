@@ -500,3 +500,4 @@ html.intro-lock{overflow:hidden}
 .rv{opacity:1;transform:none;transition:none}
 }
 .intro-tag{display:inline-block;margin-top:6px;padding:11px 22px 11px 24px;border-radius:99px;background:linear-gradient(135deg,#1a74ec,#0a3f9e);color:#fff;letter-spacing:.22em;font-size:.82rem;box-shadow:0 14px 30px -14px rgba(10,55,134,.6)}
+.ticks .nv{color:var(--navy);font-weight:700}
