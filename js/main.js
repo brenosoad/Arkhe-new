@@ -8,13 +8,19 @@ document.addEventListener('DOMContentLoaded', () => {
   // ─────────────────────────────────────────
   // AOS — Animate on Scroll
   // ─────────────────────────────────────────
-  if (typeof AOS !== 'undefined') {
-    AOS.init({
-      duration: 700,
-      easing: 'ease-out-cubic',
-      once: true,
-      offset: 60,
-    });
+  const introEl = document.getElementById('intro');
+  const startAOS = () => {
+    if (typeof AOS !== 'undefined') {
+      AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
+    }
+  };
+  if (introEl && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { introEl.remove(); document.documentElement.classList.remove('intro-lock'); }
+  if (document.getElementById('intro')) {
+    // libera a rolagem e inicia as animações de entrada quando a cortina sobe
+    setTimeout(() => { document.documentElement.classList.remove('intro-lock'); startAOS(); }, 2250);
+    setTimeout(() => { const el = document.getElementById('intro'); if (el) el.remove(); }, 3100);
+  } else {
+    startAOS();
   }
 
   // ─────────────────────────────────────────

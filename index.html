@@ -166,6 +166,17 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body>
+  <!-- Animação de abertura -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-glow"></div>
+    <div class="intro-inner">
+      <img src="assets/images/logo-iceberg2.png" alt="" class="intro-logo" />
+      <div class="intro-bar"><span></span></div>
+      <div class="intro-tag">A Origem da Sua Aprovação</div>
+    </div>
+  </div>
+  <script>try{var i=document.getElementById('intro');if(sessionStorage.getItem('arkhe_intro')){i.remove()}else{sessionStorage.setItem('arkhe_intro','1');document.documentElement.classList.add('intro-lock')}}catch(e){}</script>
+
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59R3TW8X"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

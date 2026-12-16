@@ -923,3 +923,34 @@ h1, h2, h3, h4 { font-family: var(--font); line-height: 1.1; letter-spacing: -.0
   .oferta-nova-item { padding: 9px 0; }
   .opd-inner { padding: 24px 22px 22px; }
 }
+
+/* ---------- Animação de abertura ---------- */
+html.intro-lock { overflow: hidden; }
+.intro {
+  position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; overflow: hidden;
+  background: var(--bg); pointer-events: all;
+  animation: introCurtain .9s cubic-bezier(.76, 0, .24, 1) 2.1s forwards;
+}
+.intro-glow {
+  position: absolute; width: 70vmax; height: 70vmax; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 122, 0, .2), rgba(42, 129, 162, .14) 40%, transparent 68%);
+  opacity: 0; animation: introGlow 1.6s var(--ease) .1s forwards;
+}
+.intro::before {
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 56px 56px; mask-image: radial-gradient(circle at 50% 50%, #000 0, transparent 65%); -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0, transparent 65%);
+}
+.intro-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; animation: introInnerOut .5s ease 1.9s forwards; }
+.intro-logo { width: min(280px, 62vw); height: auto; opacity: 0; filter: blur(14px); transform: scale(.92); animation: introLogo 1s var(--ease) .2s forwards; }
+.intro-bar { width: min(180px, 44vw); height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .14); overflow: hidden; opacity: 0; animation: introFade .4s ease .5s forwards; }
+.intro-bar span { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), var(--accent-2)); animation: introBar 1.3s cubic-bezier(.65, 0, .35, 1) .6s forwards; }
+.intro-tag { font: 500 .72rem/1 var(--mono); letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 255, 255, .55); opacity: 0; transform: translateY(8px); animation: introTag .7s var(--ease) .9s forwards; }
+@keyframes introGlow { to { opacity: 1; } }
+@keyframes introLogo { to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes introFade { to { opacity: 1; } }
+@keyframes introBar { to { transform: scaleX(1); } }
+@keyframes introTag { to { opacity: 1; transform: none; } }
+@keyframes introInnerOut { to { opacity: 0; transform: translateY(-14px) scale(.98); } }
+@keyframes introCurtain { 0% { clip-path: inset(0 0 0 0); } 99% { clip-path: inset(0 0 100% 0); visibility: visible; } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } html.intro-lock { overflow: auto; } }
