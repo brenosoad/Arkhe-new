@@ -9,6 +9,7 @@
   const links = $$('#navLinks a');
   const sections = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
   const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 24);
     const h = document.documentElement;
     bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1) * 100) + '%';
     const y = h.scrollTop + innerHeight * 0.35;
