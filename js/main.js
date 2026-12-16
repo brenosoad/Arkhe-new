@@ -548,3 +548,59 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', function () { visible = !document.hidden; kick(); });
   kick();
 })();
+
+/* Campo de partículas interativo em todo o fundo do hero */
+(function () {
+  var hero = document.getElementById('hero');
+  if (!hero) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.createElement('canvas'); cv.className = 'hero-field'; cv.setAttribute('aria-hidden', 'true');
+  hero.insertBefore(cv, hero.firstChild);
+  var ctx = cv.getContext('2d'); if (!ctx) return;
+  var W = 0, H = 0, dpr = 1, P = [], mx = -9999, my = -9999, visible = true, raf = 0;
+  var small = window.matchMedia('(max-width: 720px)').matches;
+  function size() {
+    var r = hero.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(90, Math.max(28, W * H / 16000))); if (small) n = Math.round(n * 0.6);
+    P = []; for (var i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: Math.random() * 1.3 + .5, o: Math.random() < .12 });
+  }
+  function draw() {
+    raf = 0; if (!visible) return;
+    ctx.clearRect(0, 0, W, H);
+    var link = small ? 90 : 120, i, j, p, q, dx, dy, d, f;
+    for (i = 0; i < P.length; i++) {
+      p = P[i];
+      dx = p.x - mx; dy = p.y - my; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 160 && d > 0.1) { f = (160 - d) / 160; p.vx += dx / d * f * 0.06; p.vy += dy / d * f * 0.06; }
+      p.vx *= 0.985; p.vy *= 0.985;
+      if (Math.abs(p.vx) < .06) p.vx += (Math.random() - .5) * .01; if (Math.abs(p.vy) < .06) p.vy += (Math.random() - .5) * .01;
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+    }
+    ctx.lineWidth = 1;
+    for (i = 0; i < P.length; i++) {
+      p = P[i];
+      for (j = i + 1; j < P.length; j++) {
+        q = P[j]; dx = p.x - q.x; dy = p.y - q.y; d = dx * dx + dy * dy;
+        if (d < link * link) { f = 1 - Math.sqrt(d) / link; ctx.strokeStyle = 'rgba(90,170,255,' + (f * 0.16).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+      }
+      dx = p.x - mx; dy = p.y - my; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 190) { f = 1 - d / 190; ctx.strokeStyle = 'rgba(120,190,255,' + (f * 0.4).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mx, my); ctx.stroke(); }
+    }
+    for (i = 0; i < P.length; i++) {
+      p = P[i]; ctx.fillStyle = p.o ? 'rgba(255,150,60,.75)' : 'rgba(150,205,255,.7)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+    }
+    if (!reduce) raf = requestAnimationFrame(draw);
+  }
+  function kick() { if (!raf && visible) raf = requestAnimationFrame(draw); }
+  hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+  hero.addEventListener('pointerleave', function () { mx = my = -9999; });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { size(); kick(); }).observe(hero); else { size(); window.addEventListener('resize', size); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; kick(); }).observe(hero);
+  document.addEventListener('visibilitychange', function () { visible = !document.hidden; kick(); });
+  size(); kick();
+})();

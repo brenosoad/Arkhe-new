@@ -1042,3 +1042,6 @@ html.intro-lock { overflow: hidden; }
   background: radial-gradient(520px circle at var(--sx, 70%) var(--sy, 40%), rgba(40, 130, 255, .16), transparent 62%);
 }
 @media (hover: none) { #hero::before { background: radial-gradient(420px circle at var(--sx, 70%) var(--sy, 40%), rgba(40, 130, 255, .12), transparent 62%); } }
+
+/* ---------- Campo de partículas (fundo todo) ---------- */
+.hero-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
