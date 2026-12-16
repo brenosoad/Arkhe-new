@@ -1002,3 +1002,12 @@ html.intro-lock { overflow: hidden; }
 .orb-o { stroke-width: 3.2; }
 .orb-b { opacity: .9; stroke-width: 2.2; }
 @media (max-width: 1080px) { .hero-right { margin-top: 28px; } .hero-btns .btn-secondary { align-self: center; } }
+
+/* ---------- Brilho do cérebro integrado ao fundo ---------- */
+.hero-img-glow, .brain-floor { display: none; }
+.brain-img { animation: brainGlowSoft 6s ease-in-out infinite; }
+@keyframes brainGlowSoft { 0%, 100% { filter: drop-shadow(0 0 10px rgba(30, 120, 255, .12)); } 50% { filter: drop-shadow(0 0 18px rgba(40, 140, 255, .24)); } }
+.brain-art::after {
+  content: ""; position: absolute; left: 18%; right: 8%; bottom: -2%; height: 5%; pointer-events: none; z-index: -1;
+  background: radial-gradient(closest-side, rgba(50, 150, 255, .28), transparent); filter: blur(10px);
+}
