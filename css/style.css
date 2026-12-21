@@ -671,3 +671,10 @@ html.intro-lock{overflow:hidden}
 .nav-cta:hover .nav-aluno,.nav-cta:focus-within .nav-aluno{transform:none}
 }
 @media(max-width:1100px){.nav-cta .nav-aluno{display:none}}
+/* invertido: padrão "Já sou aluno"; hover revela "Entrar na ARKHÉ" */
+@media(min-width:1101px){
+.nav-cta .btn{transform:translateY(105%)}
+.nav-cta .nav-aluno{transform:none}
+.nav-cta:hover .btn,.nav-cta:focus-within .btn{transform:none}
+.nav-cta:hover .nav-aluno,.nav-cta:focus-within .nav-aluno{transform:translateY(-105%)}
+}
