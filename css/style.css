@@ -828,3 +828,10 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 .issues small{font-size:clamp(.62rem,calc((100cqw - 44px)/23.5),.84rem)}
 @media(max-width:640px){.issues li{--ic:46px;--cg:14px;padding:30px 22px 24px!important}.issues .ic svg{width:22px;height:22px}}
 @media(max-width:1099px){.issues li{padding:34px 32px 28px}}
+
+/* títulos em caixa alta, maiores */
+.issues li,.issues li:first-child{--ic:48px;--cg:14px;padding:36px 28px 28px}
+.issues .ic svg{width:23px;height:23px}
+.issues h3{text-transform:uppercase;font-weight:800;letter-spacing:-.005em;line-height:1.05;font-size:clamp(.9rem,calc((100cqw - var(--ic) - var(--cg) - 4px)/15.4),1.7rem)}
+@media(max-width:1099px){.issues li,.issues li:first-child{padding:36px 32px 28px}}
+@media(max-width:640px){.issues li,.issues li:first-child{--ic:44px;padding:30px 22px 24px!important}.issues .ic svg{width:21px;height:21px}}
