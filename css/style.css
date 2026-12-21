@@ -797,3 +797,5 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 
 /* títulos dos cards de problemas */
 .issues h3{font-size:1.65rem;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0 0 14px;color:var(--navy)}
+.issues h3{font-family:var(--hd);font-size:1.45rem;font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:0 0 16px;text-wrap:balance;transition:color .3s}
+.issues li:hover h3{color:#1a5fd0}
