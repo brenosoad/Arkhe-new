@@ -679,3 +679,21 @@ html.intro-lock{overflow:hidden}
 .nav-cta:hover .nav-aluno,.nav-cta:focus-within .nav-aluno{transform:translateY(-105%)}
 }
 #video .side .lead{max-width:38ch;text-wrap:balance}
+
+/* vídeo: movimento mais perceptível, sem exagero */
+.side h2::before{transform-origin:left;transition:transform .9s cubic-bezier(.5,0,.2,1) .15s}
+.side.rv:not(.rv-in) h2::before{transform:scaleX(0)}
+#video .video.rv{transform:translateY(48px) scale(.96);transition-duration:1.1s}
+#video .video.rv.rv-in{transform:none}
+@keyframes vbar{from{width:0}to{width:100%}}
+.video-bar i{animation:vbar 9s linear infinite}
+@keyframes playBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.play{animation:playBreath 2.8s ease-in-out infinite}
+.play:hover{animation-play-state:paused;transform:scale(1.1)}
+@media(prefers-reduced-motion:reduce){.video-bar i{animation:none;width:35%}.play{animation:none}}
+/* botão da navbar: cores trocadas */
+@media(min-width:1101px){
+.nav-cta .btn{background:#fff!important;color:var(--navy)!important;border:2px solid #1a74ec}
+.nav-cta .btn .ar{color:#1a74ec}
+.nav-cta .nav-aluno{background:linear-gradient(135deg,#1a74ec,#0a3f9e);color:#fff;border:0}
+}
