@@ -113,8 +113,11 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
             if (!t) return;
             if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
             const w = document.createElement('span'); w.className = 'tw';
-            const s = document.createElement('span'); s.textContent = t; s.style.setProperty('--i', i++);
-            w.appendChild(s); frag.appendChild(w);
+            [...t].forEach(ch => {
+              const s = document.createElement('span'); s.className = 'tl'; s.textContent = ch; s.style.setProperty('--i', i++);
+              w.appendChild(s);
+            });
+            frag.appendChild(w);
           });
           n.replaceWith(frag);
         } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
