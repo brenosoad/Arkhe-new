@@ -772,3 +772,8 @@ html.intro-lock{overflow:hidden}
 .issues small::before{content:"";width:6px;height:6px;border-radius:50%;background:#1a74ec;flex:none}
 .issues small::after{content:"→";margin-left:auto;transition:transform .3s}
 .issues li:hover small::after{transform:translateX(4px)}
+
+/* iceberg de fundo em cada card */
+.issues li{position:relative;overflow:hidden;isolation:isolate}
+.issues li::after{content:"";position:absolute;z-index:-1;right:-46px;bottom:-34px;width:210px;aspect-ratio:1;background:linear-gradient(160deg,rgba(26,116,236,.16),rgba(10,63,158,.05));-webkit-mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat;mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.issues li:hover::after{transform:translate(-8px,-8px) scale(1.06)}
