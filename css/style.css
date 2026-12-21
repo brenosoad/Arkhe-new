@@ -434,7 +434,7 @@ html.intro-lock{overflow:hidden}
 .hero-people img{width:64px;height:64px}
 .phone-hero{width:min(210px,40%);right:7%;bottom:-24%;transform:rotate(5deg)}
 }
-@media(max-width:1180px){.nav-aluno{display:none}}
+
 @media(max-width:1100px){.nav-links{display:none}.nav-toggle{display:block}.nav-cta{margin-left:auto}}
 @media(max-width:1100px){.nav.open{flex-wrap:wrap}.nav.open .nav-links{display:flex;flex-direction:column;width:100%;order:5;margin:6px 0 4px;gap:2px}.nav.open .nav-links a{display:block;padding:11px 12px}}
 @media(max-width:1100px){.nav-toggle{margin-left:8px}}
@@ -661,3 +661,13 @@ html.intro-lock{overflow:hidden}
 .video .video-who{color:#fff!important;text-shadow:0 2px 10px rgba(0,20,70,.5)}
 #video .side .btn{margin-top:0}
 .marquee-track{padding-left:0!important;padding-right:34px!important;gap:34px!important}
+
+/* Entrar / Já sou aluno: troca ao passar o mouse */
+@media(min-width:1101px){
+.nav-cta{position:relative;display:block;overflow:hidden;border-radius:99px;filter:drop-shadow(0 12px 18px rgba(10,63,158,.35))}
+.nav-cta .btn{box-shadow:none;transition:transform .38s cubic-bezier(.7,0,.2,1)}
+.nav-cta .nav-aluno{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--navy);font-weight:700;font-size:.96rem;border:2px solid #1a74ec;border-radius:99px;transform:translateY(105%);transition:transform .38s cubic-bezier(.7,0,.2,1)}
+.nav-cta:hover .btn,.nav-cta:focus-within .btn{transform:translateY(-105%)}
+.nav-cta:hover .nav-aluno,.nav-cta:focus-within .nav-aluno{transform:none}
+}
+@media(max-width:1100px){.nav-cta .nav-aluno{display:none}}
