@@ -678,3 +678,4 @@ html.intro-lock{overflow:hidden}
 .nav-cta:hover .btn,.nav-cta:focus-within .btn{transform:none}
 .nav-cta:hover .nav-aluno,.nav-cta:focus-within .nav-aluno{transform:translateY(-105%)}
 }
+#video .side .lead{max-width:38ch;text-wrap:balance}
