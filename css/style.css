@@ -759,3 +759,18 @@ html.intro-lock{overflow:hidden}
 .issues small{margin-top:auto;padding-top:18px;font-size:.84rem;display:flex;align-items:center;gap:8px}
 .issues p{margin-bottom:26px}
 .issues small::before{content:"";width:6px;height:6px;border-radius:50%;background:#1a74ec;flex:none}
+
+/* problemas: linhas editoriais, sem cards */
+.issues{display:block;border-top:1px solid #bcd3f3}
+.issues li,.issues li:first-child{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.9fr);gap:48px;align-items:center;background:none;border:0!important;border-bottom:1px solid #bcd3f3!important;border-radius:0;box-shadow:none;padding:40px 0;transition:padding .35s ease,background .35s ease}
+.issues li::before{display:none}
+.issues li:hover{transform:none;box-shadow:none;background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,0));padding-left:18px}
+.issues h3{font-size:1.7rem;line-height:1.15;margin:0}
+.issues p{margin:0;font-size:1.05rem;max-width:none}
+.issues small{margin:0;padding:0;border:0;display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:600;color:var(--blue);justify-self:end;text-align:right}
+.issues small::before{display:none}
+.issues small::after{content:"→";transition:transform .3s}
+.issues li:hover small::after{transform:translateX(5px)}
+@media(max-width:960px){.issues li,.issues li:first-child{grid-template-columns:1fr!important;gap:12px;padding:28px 0}.issues small{justify-self:start;text-align:left;margin-top:6px}.issues h3{font-size:1.4rem}}
+.issues li>div{display:contents}
+@media(min-width:961px){.issues li,.issues li:first-child{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,1fr)!important;gap:40px}.issues small{white-space:nowrap}}
