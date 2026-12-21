@@ -747,8 +747,15 @@ html.intro-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#video .video.rv:not(.rv-in){clip-path:none}}
 
 /* ondas entre as seções */
-:root{--w:56px;--wave:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path d='M0 34C180 6 360 6 540 30S900 62 1080 36 1320 8 1440 28V60H0Z' fill='black'/></svg>")}
+:root{--w:48px;--wave:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path d='M0 36C420 8 1020 58 1440 24V60H0Z' fill='black'/></svg>")}
 .blk{padding-bottom:calc(120px + var(--w))}
 .blk:not(#video){margin-top:calc(var(--w) * -1);padding-top:calc(120px + var(--w));-webkit-mask:var(--wave) top/100% var(--w) no-repeat,linear-gradient(#000,#000) 0 calc(var(--w) - 1px)/100% calc(100% - var(--w) + 1px) no-repeat;mask:var(--wave) top/100% var(--w) no-repeat,linear-gradient(#000,#000) 0 calc(var(--w) - 1px)/100% calc(100% - var(--w) + 1px) no-repeat}
 .blk.final{padding-bottom:130px}
-@media(max-width:700px){:root{--w:34px}.blk{padding-top:calc(76px + var(--w))!important;padding-bottom:calc(76px + var(--w))}.blk.final{padding-bottom:80px!important}}
+@media(max-width:700px){:root{--w:26px}.blk{padding-top:calc(76px + var(--w))!important;padding-bottom:calc(76px + var(--w))}.blk.final{padding-bottom:80px!important}}
+
+/* problemas: cards alinhados */
+.issues li{display:flex;flex-direction:column;position:relative;padding:36px 32px 28px}
+.issues li::before{content:"";width:28px;height:4px;border-radius:4px;background:linear-gradient(90deg,#4fa8ff,#1a74ec);margin-bottom:22px}
+.issues small{margin-top:auto;padding-top:18px;font-size:.84rem;display:flex;align-items:center;gap:8px}
+.issues p{margin-bottom:26px}
+.issues small::before{content:"";width:6px;height:6px;border-radius:50%;background:#1a74ec;flex:none}
