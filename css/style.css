@@ -721,21 +721,17 @@ html.intro-lock{overflow:hidden}
 .side h2{text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.vf1,.vf2{opacity:1;translate:none}}
 
-/* divisor entre seções */
-.sdiv{position:relative;height:0;z-index:5}
-.sdiv::before{content:"";position:absolute;left:50%;top:0;width:min(1280px,calc(100% - 64px));height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#b7cff2 18%,#b7cff2 82%,transparent)}
-.sdiv i{position:absolute;left:50%;top:-21px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #d0e0f6,0 12px 26px -12px rgba(10,55,134,.45)}
-.sdiv i::after{content:"";position:absolute;inset:11px;background:linear-gradient(135deg,#1a74ec,#0a3f9e);-webkit-mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat;mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat}
-/* problemas */
-.issues{background:#fff;border-radius:26px;padding:10px 36px;box-shadow:var(--panel-sh);border:1px solid #e1ecfb}
-.issues li{display:grid;grid-template-columns:56px 1fr;gap:22px;align-items:start;padding:30px 0;border-top:1px solid #e6eefa}
-.issues li:first-child{border-top:0!important;padding-top:30px}
-.issues .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#e8f1ff,#d6e6ff);color:#1a74ec;box-shadow:inset 0 0 0 1px #cfe0fa;transition:transform .3s,background .3s,color .3s}
-.issues .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.issues li:hover .ic{transform:translateY(-3px);background:linear-gradient(135deg,#1a74ec,#0a3f9e);color:#fff}
-.issues h3{font-size:1.4rem;margin:2px 0 8px}
-.issues p{max-width:50ch;font-size:1.02rem}
-.issues small{display:inline-flex;align-items:center;margin-top:14px;padding:6px 12px;border-radius:99px;background:#eef5ff;border:1px solid #d6e6fb;font-size:.8rem}
-@media(max-width:640px){.issues{padding:6px 20px}.issues li{grid-template-columns:44px 1fr;gap:14px;padding:22px 0}.issues .ic{width:44px;height:44px;border-radius:13px}.issues .ic svg{width:22px;height:22px}}
-.issues{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
-@media(max-width:640px){.issues{padding:0}.issues small{border-radius:14px}}
+/* problemas: três colunas, limpo */
+#identifica .g{grid-template-columns:1fr;gap:48px}
+#identifica .side{position:static;max-width:760px}
+#identifica .main{background:none;border:0;box-shadow:none;padding:0}
+.issues{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;margin:0;padding:0}
+.issues li{display:block;background:#fff;border:1px solid #e1ecfb;border-radius:22px;padding:32px 30px;box-shadow:0 24px 50px -36px rgba(10,55,134,.45);transition:transform .3s,box-shadow .3s}
+.issues li:hover{transform:translateY(-4px);box-shadow:0 30px 56px -34px rgba(10,55,134,.55)}
+.issues li:first-child{padding-top:32px}
+.issues .ic{display:none}
+.issues h3{font-size:1.35rem;margin:0 0 12px}
+.issues p{max-width:none;font-size:1rem}
+.issues small{display:block;margin-top:22px;padding:16px 0 0;border:0;border-top:1px solid #e6eefa;border-radius:0;background:none;font-size:.82rem;color:var(--blue)}
+@media(max-width:960px){.issues{grid-template-columns:1fr}}
+.issues li:first-child{border-top:1px solid #e1ecfb!important}
