@@ -1,3 +1,15 @@
+/* ao recarregar, sempre volta para o hero */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+(function () {
+  const top = () => {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    scrollTo(0, 0);
+  };
+  top();
+  addEventListener('load', top);
+  addEventListener('pageshow', (e) => { if (e.persisted) top(); });
+})();
+
 /* ARKHÉ · Turma 2027 — Creative Codex Studio */
 (() => {
   /* abertura: libera a rolagem quando a cortina sobe */
