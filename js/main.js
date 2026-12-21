@@ -109,6 +109,8 @@
       });
     };
     walk(h);
+    h.style.setProperty('--n', i);
+    const all = h.querySelectorAll('.tw'); if (all.length) all[all.length - 1].classList.add('tw-last');
     h.classList.add('tw-h');
   });
   const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('tw-in'); io.unobserve(e.target); } }), { threshold: 0.4 });
