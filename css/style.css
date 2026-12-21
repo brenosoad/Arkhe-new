@@ -733,7 +733,7 @@ html.intro-lock{overflow:hidden}
 .issues h3{font-size:1.35rem;margin:0 0 12px}
 .issues p{max-width:none;font-size:1rem}
 .issues small{display:block;margin-top:22px;padding:16px 0 0;border:0;border-top:1px solid #e6eefa;border-radius:0;background:none;font-size:.82rem;color:var(--blue)}
-@media(max-width:960px){.issues{grid-template-columns:1fr}}
+@media(max-width:1099px){.issues{grid-template-columns:1fr}}
 .issues li:first-child{border-top:1px solid #e1ecfb!important}
 
 /* vídeo: entrada em cortina, bem visível */
@@ -816,3 +816,15 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 .issues p{grid-column:1/-1;grid-row:2;margin:26px 0 30px}
 .issues small{grid-column:1/-1;grid-row:3;align-self:end;margin:0}
 @media(min-width:961px){.issues h3{min-height:0}}
+
+/* nada em duas linhas: título e ferramentas se ajustam à largura do card */
+.issues li{container-type:inline-size}
+.issues h3{font-size:clamp(1.05rem,6.3cqw,1.5rem);white-space:nowrap;letter-spacing:-.03em}
+.issues small{white-space:nowrap;font-size:clamp(.66rem,3.7cqw,.84rem)}
+.issues li{--ic:58px;--cg:18px}
+.issues li,.issues li:first-child{grid-template-columns:var(--ic) minmax(0,1fr);column-gap:var(--cg)}
+.issues .ic{width:var(--ic);height:var(--ic)}
+.issues h3{font-size:clamp(.9rem,calc((100cqw - var(--ic) - var(--cg) - 4px)/12.6),1.5rem)}
+.issues small{font-size:clamp(.62rem,calc((100cqw - 44px)/23.5),.84rem)}
+@media(max-width:640px){.issues li{--ic:46px;--cg:14px;padding:30px 22px 24px!important}.issues .ic svg{width:22px;height:22px}}
+@media(max-width:1099px){.issues li{padding:34px 32px 28px}}
