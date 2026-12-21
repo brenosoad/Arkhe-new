@@ -131,3 +131,21 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   let tm;
   addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(build, 250); });
 })();
+
+/* vídeo: brilho e inclinação seguem o mouse */
+(function () {
+  const v = document.getElementById('videoCard');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  v.addEventListener('pointermove', (e) => {
+    const r = v.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    v.style.setProperty('--mx', (x * 100) + '%');
+    v.style.setProperty('--my', (y * 100) + '%');
+    v.style.setProperty('--ry', ((x - .5) * 7) + 'deg');
+    v.style.setProperty('--rx', ((.5 - y) * 5) + 'deg');
+  });
+  v.addEventListener('pointerleave', () => {
+    ['--rx', '--ry'].forEach(k => v.style.setProperty(k, '0deg'));
+    v.style.setProperty('--mx', '50%'); v.style.setProperty('--my', '30%');
+  });
+})();

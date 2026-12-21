@@ -697,3 +697,16 @@ html.intro-lock{overflow:hidden}
 .nav-cta .btn .ar{color:#1a74ec}
 .nav-cta .nav-aluno{background:linear-gradient(135deg,#1a74ec,#0a3f9e);color:#fff;border:0}
 }
+
+/* vídeo: chips, brilho e inclinação ao mover o mouse */
+#video .main{position:relative}
+.vf1{left:-34px;top:-22px;animation-delay:-1s}
+.vf2{right:28px;bottom:-26px;animation-delay:-3.5s}
+.video{--mx:50%;--my:30%;--rx:0deg;--ry:0deg;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;will-change:transform}
+.video.rv:not(.rv-in){transform:translateY(48px) scale(.96)}
+.video .vglow{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.28),transparent 60%);pointer-events:none;z-index:1;opacity:0;transition:opacity .3s}
+.video:hover .vglow{opacity:1}
+.video::before{translate:calc((var(--mx) - 50%)*-.08) calc((var(--my) - 50%)*-.08);transition:translate .25s ease-out}
+@media(max-width:960px){.vf1{left:-6px;top:-18px}.vf2{right:8px;bottom:-22px}.vf1,.vf2{transform:scale(.86)}}
+@media(prefers-reduced-motion:reduce){.video{transform:none!important}}
+@media(max-width:960px){.vf2{display:none}}
