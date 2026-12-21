@@ -76,7 +76,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const sel = '.blk .side, .blk .main > *, .tool, .row, .mentor, .receipt, .offer, .faq-item, .statement, .cta-h, .cta-row';
   const els = [...document.querySelectorAll(sel)].filter(e => !e.closest('.hero') && !e.closest('#intro') && !e.closest('.rv'));
   const io = new IntersectionObserver((entries) => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); } });
+    entries.forEach(en => { if (en.isIntersecting && !en.target.dataset.vis) { en.target.classList.add('rv-in'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(e => {
     const sib = e.parentElement ? [...e.parentElement.children].indexOf(e) : 0;
@@ -108,9 +108,16 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     const vh = innerHeight;
     rules.forEach(([sel, cls]) => document.querySelectorAll(sel).forEach(e => {
       const r = e.getBoundingClientRect();
+      if (e.dataset.vis) {
+        const f = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / r.height;
+        if (f >= +e.dataset.vis) e.classList.add(cls); else if (f < 0.15) e.classList.remove(cls);
+        return;
+      }
       if (r.bottom < 0 || r.top > vh) e.classList.remove(cls);
       else if (r.top < vh * 0.92) e.classList.add(cls);
     }));
+    const vc = document.getElementById('videoCard');
+    if (vc && vc.parentElement) vc.parentElement.classList.toggle('vin', vc.classList.contains('rv-in'));
   };
   addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(run); } }, { passive: true });
   addEventListener('load', run);
