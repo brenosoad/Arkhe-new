@@ -794,3 +794,6 @@ html.js-anim #video:not(.vplay) .side h2 .ln>span{transform:translateY(112%)}
 html.js-anim #video:not(.vplay) .side .lead{opacity:0;transform:translateY(18px)}
 html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) scale(.94)}
 @media(max-width:699px){html.js-anim #video:not(.vplay) .side h2 .ln>span{transform:translateY(24px);opacity:0}#video .side h2 .ln>span{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}}
+
+/* títulos dos cards de problemas */
+.issues h3{font-size:1.65rem;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0 0 14px;color:var(--navy)}
