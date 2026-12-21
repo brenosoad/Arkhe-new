@@ -116,3 +116,19 @@
   const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('tw-in'); io.unobserve(e.target); } }), { threshold: 0.4 });
   hs.forEach(h => io.observe(h));
 })();
+
+/* garante a revelação mesmo em rolagem rápida (sem esperar o observer) */
+(function () {
+  const rules = [['.tw-h:not(.tw-in)', 'tw-in'], ['.rv:not(.rv-in)', 'rv-in'], ['.figs:not(.go), .tools:not(.go)', 'go']];
+  let t = false;
+  const run = () => {
+    t = false;
+    const vh = innerHeight;
+    rules.forEach(([sel, cls]) => document.querySelectorAll(sel).forEach(e => {
+      const r = e.getBoundingClientRect();
+      if (r.top < vh * 0.92) e.classList.add(cls);
+    }));
+  };
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener('load', run);
+})();
