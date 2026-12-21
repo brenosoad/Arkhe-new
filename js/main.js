@@ -113,3 +113,21 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(run); } }, { passive: true });
   addEventListener('load', run);
 })();
+
+/* faixa em ciclo contínuo, em qualquer largura de tela */
+(function () {
+  const track = document.querySelector('.marquee-track');
+  if (!track) return;
+  const half = [...track.children].slice(0, track.children.length / 2);
+  const build = () => {
+    track.innerHTML = '';
+    const add = () => half.forEach(n => track.appendChild(n.cloneNode(true)));
+    add();
+    let w = track.scrollWidth, copies = 1;
+    while (w < innerWidth + 200 && copies < 12) { add(); copies++; w = track.scrollWidth; }
+    [...track.children].slice(0).forEach(n => track.appendChild(n.cloneNode(true)));
+  };
+  build();
+  let tm;
+  addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(build, 250); });
+})();
