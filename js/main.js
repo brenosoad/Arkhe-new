@@ -98,40 +98,6 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   els.forEach(e => io.observe(e));
 })();
 
-/* títulos: palavra por palavra */
-(function () {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hs = [...document.querySelectorAll('.side h2, .final h2')];
-  if (reduce || !hs.length || !('IntersectionObserver' in window)) return;
-  hs.forEach(h => {
-    let i = 0;
-    const walk = (node) => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(t => {
-            if (!t) return;
-            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
-            const w = document.createElement('span'); w.className = 'tw';
-            [...t].forEach(ch => {
-              const s = document.createElement('span'); s.className = 'tl'; s.textContent = ch; s.style.setProperty('--i', i++);
-              w.appendChild(s);
-            });
-            frag.appendChild(w);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
-      });
-    };
-    walk(h);
-    h.style.setProperty('--n', i);
-    const all = h.querySelectorAll('.tw'); if (all.length) all[all.length - 1].classList.add('tw-last');
-    h.classList.add('tw-h');
-  });
-  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('tw-in'); io.unobserve(e.target); } }), { threshold: 0.4 });
-  hs.forEach(h => io.observe(h));
-})();
-
 /* garante a revelação mesmo em rolagem rápida (sem esperar o observer) */
 (function () {
   const rules = [['.tw-h:not(.tw-in)', 'tw-in'], ['.rv:not(.rv-in)', 'rv-in'], ['.figs:not(.go), .tools:not(.go)', 'go']];
