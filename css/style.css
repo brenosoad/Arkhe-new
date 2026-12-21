@@ -799,3 +799,12 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 .issues h3{font-size:1.65rem;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0 0 14px;color:var(--navy)}
 .issues h3{font-family:var(--hd);font-size:1.45rem;font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:0 0 16px;text-wrap:balance;transition:color .3s}
 .issues li:hover h3{color:#1a5fd0}
+
+/* destaque nos títulos: ícone em bloco azul + título grande */
+.issues li::before{display:none}
+.issues .ic{display:grid;place-items:center;width:58px;height:58px;border-radius:17px;margin-bottom:26px;color:#fff;background:linear-gradient(135deg,#2b86ff,#0a3f9e);box-shadow:0 14px 26px -12px rgba(10,63,158,.7),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.issues .ic svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.issues li:hover .ic{transform:translateY(-4px) rotate(-4deg)}
+.issues h3{font-size:1.9rem;line-height:1.08;letter-spacing:-.035em;margin:0 0 16px}
+@media(min-width:961px){.issues h3{min-height:2.16em}}
+.issues li:hover h3{color:#1a5fd0}
