@@ -98,16 +98,18 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   els.forEach(e => io.observe(e));
 })();
 
-/* garante a revelação mesmo em rolagem rápida (sem esperar o observer) */
+/* revelação e gráficos repetem sempre que o bloco entra na tela (também em rolagem rápida) */
 (function () {
-  const rules = [['.tw-h:not(.tw-in)', 'tw-in'], ['.rv:not(.rv-in)', 'rv-in'], ['.figs:not(.go), .tools:not(.go)', 'go']];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rules = [['.rv', 'rv-in'], ['.figs, .tools', 'go']];
   let t = false;
   const run = () => {
     t = false;
     const vh = innerHeight;
     rules.forEach(([sel, cls]) => document.querySelectorAll(sel).forEach(e => {
       const r = e.getBoundingClientRect();
-      if (r.top < vh * 0.92) e.classList.add(cls);
+      if (r.bottom < 0 || r.top > vh) e.classList.remove(cls);
+      else if (r.top < vh * 0.92) e.classList.add(cls);
     }));
   };
   addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(run); } }, { passive: true });
