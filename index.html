@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261217zx" />
+  <link rel="stylesheet" href="css/style.css?v=20261217zz" />
 
   <script type="application/ld+json">
   {
@@ -199,19 +199,28 @@
         <div class="main tools-grid">
           <figure class="berg" aria-hidden="true">
             <svg viewBox="0 0 400 520" role="img">
-              <rect width="400" height="150" fill="#eef5ff"/>
-              <rect y="150" width="400" height="370" fill="#cfe2fb"/>
+              <defs>
+                <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecf4ff"/><stop offset="1" stop-color="#cfe2fb"/></linearGradient>
+                <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e7fc"/><stop offset="1" stop-color="#a6c7f1"/></linearGradient>
+                <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7df0"/><stop offset=".55" stop-color="#1257c4"/><stop offset="1" stop-color="#0a2f78"/></linearGradient>
+              </defs>
+              <rect width="400" height="150" fill="url(#skyG)"/>
+              <rect y="150" width="400" height="370" fill="url(#seaG)"/>
               <path d="M96 150 168 66 198 34 252 96 300 150Z" fill="#fff"/>
-              <path d="M198 34 252 96 300 150H206Z" fill="#d6e7fc"/>
-              <path d="M34 150H366L392 232 334 346 262 452 192 504 122 430 62 330 14 230Z" fill="#1565d8"/>
+              <path d="M96 150 168 66 198 34 186 150Z" fill="#f4f9ff"/>
+              <path d="M198 34 252 96 300 150H206Z" fill="#d3e5fb"/>
               <path d="M34 150H366L392 232 334 346 262 452 192 504 122 430 62 330 14 230Z" fill="url(#deep)"/>
-              <defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1565d8" stop-opacity="0"/><stop offset="1" stop-color="#0a2f78" stop-opacity=".9"/></linearGradient></defs>
-              <path d="M0 150H400" stroke="#1565d8" stroke-width="1.5"/>
-              <text x="16" y="132" class="lb">A matéria</text>
-              <text x="16" y="180" class="lb lb2">A outra parte da aprovação</text>
+              <path d="M34 150H200L150 290 62 330 14 230Z" fill="#fff" opacity=".08"/>
+              <path d="M200 150H366L392 232 334 346 220 300Z" fill="#0a2f78" opacity=".2"/>
+              <path d="M62 330 150 290 220 300 192 504 122 430Z" fill="#fff" opacity=".05"/>
+              <path d="M0 150Q25 143 50 150T100 150T150 150T200 150T250 150T300 150T350 150T400 150" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="14" y="100" width="94" height="30" rx="15" fill="#fff" stroke="#cfe0f8"/>
+              <text x="61" y="120" text-anchor="middle" class="pl">A matéria</text>
+              <rect x="14" y="166" width="226" height="30" rx="15" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".45"/>
+              <text x="127" y="186" text-anchor="middle" class="pl pl2">A outra parte da aprovação</text>
               <g id="bergDots" fill="#fff">
-                <circle data-i="0" cx="200" cy="214" r="6"/><circle data-i="1" cx="262" cy="244" r="6"/><circle data-i="2" cx="148" cy="278" r="6"/>
-                <circle data-i="3" cx="222" cy="330" r="6"/><circle data-i="4" cx="172" cy="394" r="6"/><circle data-i="5" cx="216" cy="446" r="6"/>
+                <circle data-i="0" cx="200" cy="228" r="6"/><circle data-i="1" cx="262" cy="258" r="6"/><circle data-i="2" cx="148" cy="290" r="6"/>
+                <circle data-i="3" cx="222" cy="336" r="6"/><circle data-i="4" cx="172" cy="396" r="6"/><circle data-i="5" cx="216" cy="448" r="6"/>
               </g>
             </svg>
           </figure>
@@ -466,6 +475,6 @@
 
   <a href="https://wa.me/5516997154385" target="_blank" rel="noopener" class="chat-fab" aria-label="Dúvidas? Fale com a gente"><i><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></i><span>Dúvidas? Fale com a gente</span></a>
 
-  <script src="js/main.js?v=20261217zx"></script>
+  <script src="js/main.js?v=20261217zz"></script>
 </body>
 </html>
