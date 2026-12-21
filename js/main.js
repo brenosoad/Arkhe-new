@@ -118,6 +118,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     }));
     const vc = document.getElementById('videoCard');
     if (vc && vc.parentElement) vc.parentElement.classList.toggle('vin', vc.classList.contains('rv-in'));
+    const vs = document.getElementById('video');
+    if (vs && vc) vs.classList.toggle('vplay', vc.classList.contains('rv-in'));
   };
   addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(run); } }, { passive: true });
   addEventListener('load', run);
