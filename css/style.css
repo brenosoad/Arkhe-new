@@ -1012,3 +1012,20 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
   .cf-in .flow li:hover .n{transform:scale(1.08) rotate(-6deg);transition-delay:0s;box-shadow:0 0 0 6px rgba(26,116,236,.16),0 12px 22px -8px rgba(10,63,158,.6)}
 }
 @media(prefers-reduced-motion:reduce){.cf-anim .side>*,.cf-anim .flow li,.cf-anim .flow .n,.cf-anim .when{opacity:1;transform:none;transition:none}}
+/* frase de fechamento: centralizada */
+#ferramentas .statement{text-align:center;padding:84px 40px 88px;background:radial-gradient(ellipse 70% 120% at 50% 0%,#1457c9 0%,rgba(20,87,201,0) 62%),linear-gradient(160deg,#0b2f78 0%,#081f55 60%,#06173f 100%);text-wrap:balance}
+#ferramentas .statement span{margin:0 auto 18px;max-width:34ch;font-size:clamp(1.15rem,1.9vw,1.55rem);line-height:1.3;color:#b4cdf5}
+#ferramentas .statement strong{margin:0 auto;max-width:16ch;font-size:clamp(2.2rem,5.2vw,4.4rem);line-height:1.02;letter-spacing:-.045em}
+@media(max-width:700px){#ferramentas .statement{padding:60px 24px 64px}#ferramentas .statement strong{font-size:2.3rem}}
+#ferramentas .statement{background:radial-gradient(ellipse 80% 130% at 50% 0%,#11449f 0%,rgba(17,68,159,0) 70%),linear-gradient(160deg,#0b2f78 0%,#081f55 60%,#06173f 100%)}
+/* frase de fechamento: sem painel, só tipografia */
+#ferramentas .statement{background:none;box-shadow:none;border-radius:0;padding:24px 0 8px;overflow:visible;isolation:auto;color:var(--navy)}
+#ferramentas .statement span{color:#41567a;font-weight:500;max-width:none;font-size:clamp(1.2rem,2vw,1.6rem);margin-bottom:10px}
+#ferramentas .statement strong{max-width:none;font-size:clamp(2.2rem,5.4vw,4.6rem);background:linear-gradient(100deg,#1a74ec 0%,#0a3f9e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+@media(max-width:700px){#ferramentas .statement{padding:8px 0 0}#ferramentas .statement strong{font-size:2.2rem}}
+/* frase: aparece em duas etapas */
+.st-anim span{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.st-anim strong{opacity:0;transform:translateY(26px);clip-path:inset(-10% 100% -10% 0);transition:clip-path 1.2s cubic-bezier(.65,0,.2,1) .55s,opacity .6s .55s,transform 1s cubic-bezier(.2,.8,.2,1) .55s}
+.st-in span{opacity:1;transform:none}
+.st-in strong{opacity:1;transform:none;clip-path:inset(-10% -2% -10% 0)}
+@media(prefers-reduced-motion:reduce){.st-anim span,.st-anim strong{opacity:1;transform:none;clip-path:none;transition:none}}

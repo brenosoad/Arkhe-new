@@ -252,3 +252,15 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   };
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
 })();
+
+/* frase de fechamento: aparece ao entrar na tela e repete */
+(function () {
+  const st = document.querySelector('#ferramentas .statement');
+  if (!st) return;
+  st.classList.add('st-anim');
+  const tick = () => {
+    const r = st.getBoundingClientRect();
+    st.classList.toggle('st-in', r.top < innerHeight * .8 && r.bottom > innerHeight * .2);
+  };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+})();
