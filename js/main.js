@@ -169,10 +169,28 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const W = 400, H = 380, MAX = 520 - H, wide = matchMedia('(min-width: 1100px)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0, target = 0, raf = 0, manualAt = 0;
-  const apply = () => fig.setAttribute('viewBox', wide.matches ? `0 ${cur.toFixed(1)} ${W} ${H}` : '0 0 400 520');
+  const tag = document.getElementById('bergTag'), tagRect = tag && tag.querySelector('rect'), tagText = tag && tag.querySelector('text');
+  const rays = document.getElementById('bergRays'), box = fig.closest('.berg');
+  let tagFor = -1;
+  const placeTag = i => {
+    if (!tag || !dots[i] || tagFor === i) return;
+    tagFor = i;
+    tagText.textContent = String(i + 1).padStart(2, '0') + '  ' + rows[i].querySelector('b').textContent;
+    const w = tagText.getComputedTextLength() + 28, cx = +dots[i].getAttribute('cx'), cy = +dots[i].getAttribute('cy');
+    const right = cx + 20 + w <= 392;
+    const x = Math.max(8, right ? cx + 20 : cx - 20 - w);
+    tagRect.setAttribute('width', w); tagText.setAttribute('x', 14);
+    tag.style.transform = `translate(${x}px, ${cy - 14}px)`;
+  };
+  const apply = () => {
+    fig.setAttribute('viewBox', wide.matches ? `0 ${cur.toFixed(1)} ${W} ${H}` : '0 0 400 520');
+    if (rays) rays.style.transform = `translateY(${(cur * 0.35).toFixed(1)}px)`;
+    if (box) box.style.setProperty('--p', (cur / MAX).toFixed(3));
+  };
   const setActive = i => {
     rows.forEach((r, n) => r.classList.toggle('on', n === i));
     dots.forEach((d, n) => d.classList.toggle('on', n === i));
+    placeTag(i);
   };
   const tick = () => {
     cur += (target - cur) * (reduce ? 1 : 0.1);
