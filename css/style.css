@@ -997,3 +997,16 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 #como-funciona .flow p{color:#b9cdf0;font-size:1.1rem;line-height:1.6;max-width:52ch}
 @media(max-width:900px){#como-funciona .side{position:static}#como-funciona .flow li{grid-template-columns:52px 1fr;gap:20px;padding-bottom:52px}#como-funciona .flow .n{width:52px;height:52px;font-size:1.25rem}#como-funciona .flow::before,#como-funciona .flow::after{left:25px;top:26px}#como-funciona .flow::before{bottom:26px}#como-funciona .flow::after{height:calc((100% - 52px)*var(--prog))}}
 @media(prefers-reduced-motion:reduce){#como-funciona .flow li{transition:none}}
+#como-funciona h2{font-size:clamp(1.8rem,2.7vw,2.4rem);line-height:1.08;max-width:14ch}
+#como-funciona .flow h3{font-size:clamp(1.3rem,1.8vw,1.6rem)}
+#como-funciona .flow p{font-size:1.02rem}
+@media(max-width:900px){
+  #como-funciona h2{font-size:clamp(2rem,8.4vw,2.5rem);max-width:none;margin-bottom:0}
+  #como-funciona .side{margin-bottom:44px}
+  #como-funciona .cta-row{flex-direction:column;align-items:stretch;gap:16px;margin-top:28px}
+  #como-funciona .cta-row .btn{width:100%;justify-content:center}
+  #como-funciona .seal{justify-content:center}
+}
+#ferramentas .statement::after{display:none}
+#ferramentas .statement span{max-width:none}
+#ferramentas .statement strong{max-width:none}
