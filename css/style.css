@@ -1010,3 +1010,13 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 #ferramentas .statement::after{display:none}
 #ferramentas .statement span{max-width:none}
 #ferramentas .statement strong{max-width:none}
+/* como funciona: mais compacto */
+#como-funciona{padding-top:84px;padding-bottom:calc(84px + var(--w))}
+#como-funciona .flow li{grid-template-columns:60px 1fr;gap:28px;padding-bottom:40px}
+#como-funciona .flow .n{width:60px;height:60px;font-size:1.3rem}
+#como-funciona .flow::before,#como-funciona .flow::after{left:29px;top:30px}
+#como-funciona .flow::before{bottom:30px}
+#como-funciona .flow::after{height:calc((100% - 60px)*var(--prog))}
+#como-funciona .when{margin:2px 0 10px}
+#como-funciona .flow p{line-height:1.55}
+@media(max-width:900px){#como-funciona{padding-top:64px;padding-bottom:calc(64px + var(--w))}#como-funciona .flow li{grid-template-columns:48px 1fr;gap:18px;padding-bottom:36px}#como-funciona .flow .n{width:48px;height:48px;font-size:1.15rem}#como-funciona .flow::before,#como-funciona .flow::after{left:23px;top:24px}#como-funciona .flow::before{bottom:24px}#como-funciona .flow::after{height:calc((100% - 48px)*var(--prog))}}

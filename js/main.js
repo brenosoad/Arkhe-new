@@ -248,7 +248,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const li = [...ol.children];
   const tick = () => {
     const mid = innerHeight * .55, r = ol.getBoundingClientRect();
-    ol.style.setProperty('--prog', Math.min(1, Math.max(0, (mid - r.top - 36) / (r.height - 72))).toFixed(3));
+    ol.style.setProperty('--prog', Math.min(1, Math.max(0, (mid - r.top - 30) / (r.height - 60))).toFixed(3));
     li.forEach(e => e.classList.toggle('on', e.getBoundingClientRect().top < mid - 30));
   };
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
