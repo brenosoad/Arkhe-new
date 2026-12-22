@@ -1551,3 +1551,8 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 #modulos .pair>div:first-child h3,#modulos .pair>div:last-child h3{font-size:1.1rem}
 #modulos .pair>div:last-child h3{padding-left:38px}
 }
+@media(max-width:720px){
+#modulos .mod-run.m .mod-panel,.mod-run.m .mod-panel{min-height:0!important}
+.mod-run.m .mp-tools{margin-top:0}
+}
+@media(max-width:720px){.mod-run.m .mp-tools{margin-top:16px;padding-top:0}}
