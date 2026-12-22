@@ -240,16 +240,3 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (k) { e.preventDefault(); go(cur() + k); }
   });
 })();
-
-/* como funciona: trilha acende conforme a rolagem */
-(function () {
-  const ol = document.querySelector('#como-funciona .flow');
-  if (!ol) return;
-  const li = [...ol.children];
-  const tick = () => {
-    const mid = innerHeight * .55, r = ol.getBoundingClientRect();
-    ol.style.setProperty('--prog', Math.min(1, Math.max(0, (mid - r.top - 26) / (r.height - 52))).toFixed(3));
-    li.forEach(e => e.classList.toggle('on', e.getBoundingClientRect().top < mid - 30));
-  };
-  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
-})();

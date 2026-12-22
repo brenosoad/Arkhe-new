@@ -973,64 +973,26 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 @media(max-width:700px){#ferramentas .statement{width:calc(100% - 32px);padding:52px 28px 40px;border-radius:24px;margin-top:56px}#ferramentas .statement::before{left:28px}#ferramentas .statement::after{width:280px;right:-60px}}
 #ferramentas .statement::before{display:none}
 
-/* como funciona: trilha vertical em painel escuro */
-#como-funciona{background:linear-gradient(165deg,#0b2f78 0%,#081f55 60%,#06173f 100%);color:#fff}
-#como-funciona::before{display:none}
-#como-funciona::after{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);-webkit-mask:linear-gradient(180deg,#000,transparent 80%);mask:linear-gradient(180deg,#000,transparent 80%)}
-#como-funciona .g{align-items:start}
-#como-funciona .side{position:sticky;top:120px}
-#como-funciona h2{color:#fff}
-#como-funciona .cta-row{margin-top:36px}
-#como-funciona .seal{color:#c9dcfb}
-#como-funciona .shield{background-color:#9cc6ff}
-#como-funciona .main>ol.flow{background:none;border:0;box-shadow:none;padding:0;position:relative;--prog:0}
-#como-funciona .flow::before,#como-funciona .flow::after{content:"";position:absolute;left:35px;top:36px;width:2px;border-radius:2px}
-#como-funciona .flow::before{bottom:36px;background:rgba(255,255,255,.16)}
-#como-funciona .flow::after{height:calc((100% - 72px)*var(--prog));background:linear-gradient(180deg,#7cb9ff,#2a7cf0);box-shadow:0 0 14px rgba(79,168,255,.8)}
-#como-funciona .flow li{position:relative;display:grid;grid-template-columns:72px 1fr;gap:34px;padding:0 0 76px;border:0;opacity:.42;transition:opacity .5s}
-#como-funciona .flow li:last-child{padding-bottom:0}
-#como-funciona .flow li.on{opacity:1}
-#como-funciona .flow .n{width:72px;height:72px;font-size:1.6rem;background:#0a2a6b;border:2px solid rgba(255,255,255,.28);box-shadow:none;color:#c9dcfb!important;transition:background .5s,border-color .5s,box-shadow .5s,color .5s;position:relative;z-index:1}
-#como-funciona .flow li.on .n{background:linear-gradient(160deg,#2a7cf0,#0a4fc4);border-color:#9cc9ff;color:#fff!important;box-shadow:0 0 0 7px rgba(79,168,255,.18),0 14px 30px -10px rgba(0,0,0,.6)}
-#como-funciona .when{display:inline-block;font-style:normal;font-size:.8rem;font-weight:600;color:#9cc6ff;background:rgba(124,185,255,.12);border:1px solid rgba(124,185,255,.28);padding:5px 12px;border-radius:99px;margin:8px 0 14px}
-#como-funciona .flow h3{color:#fff;font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
-#como-funciona .flow p{color:#b9cdf0;font-size:1.1rem;line-height:1.6;max-width:52ch}
-@media(max-width:900px){#como-funciona .side{position:static}#como-funciona .flow li{grid-template-columns:52px 1fr;gap:20px;padding-bottom:52px}#como-funciona .flow .n{width:52px;height:52px;font-size:1.25rem}#como-funciona .flow::before,#como-funciona .flow::after{left:25px;top:26px}#como-funciona .flow::before{bottom:26px}#como-funciona .flow::after{height:calc((100% - 52px)*var(--prog))}}
-@media(prefers-reduced-motion:reduce){#como-funciona .flow li{transition:none}}
-#como-funciona h2{font-size:clamp(1.8rem,2.7vw,2.4rem);line-height:1.08;max-width:14ch}
-#como-funciona .flow h3{font-size:clamp(1.3rem,1.8vw,1.6rem)}
-#como-funciona .flow p{font-size:1.02rem}
-@media(max-width:900px){
-  #como-funciona h2{font-size:clamp(2rem,8.4vw,2.5rem);max-width:none;margin-bottom:0}
-  #como-funciona .side{margin-bottom:44px}
-  #como-funciona .cta-row{flex-direction:column;align-items:stretch;gap:16px;margin-top:28px}
-  #como-funciona .cta-row .btn{width:100%;justify-content:center}
-  #como-funciona .seal{justify-content:center}
-}
 #ferramentas .statement::after{display:none}
 #ferramentas .statement span{max-width:none}
 #ferramentas .statement strong{max-width:none}
-/* como funciona: mais compacto */
-#como-funciona{padding-top:84px;padding-bottom:calc(84px + var(--w))}
-#como-funciona .flow li{grid-template-columns:60px 1fr;gap:28px;padding-bottom:40px}
-#como-funciona .flow .n{width:60px;height:60px;font-size:1.3rem}
-#como-funciona .flow::before,#como-funciona .flow::after{left:29px;top:30px}
-#como-funciona .flow::before{bottom:30px}
-#como-funciona .flow::after{height:calc((100% - 60px)*var(--prog))}
-#como-funciona .when{margin:2px 0 10px}
-#como-funciona .flow p{line-height:1.55}
-@media(max-width:900px){#como-funciona{padding-top:64px;padding-bottom:calc(64px + var(--w))}#como-funciona .flow li{grid-template-columns:48px 1fr;gap:18px;padding-bottom:36px}#como-funciona .flow .n{width:48px;height:48px;font-size:1.15rem}#como-funciona .flow::before,#como-funciona .flow::after{left:23px;top:24px}#como-funciona .flow::before{bottom:24px}#como-funciona .flow::after{height:calc((100% - 48px)*var(--prog))}}
-/* como funciona: trilha em pé, bem compacta */
-@media(min-width:1000px){
-  #como-funciona{padding-top:20px;padding-bottom:calc(52px + var(--w))}
-  #como-funciona .g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px}
-  #como-funciona .flow li{grid-template-columns:52px 1fr;gap:24px;padding-bottom:26px}
-  #como-funciona .flow .n{width:52px;height:52px;font-size:1.15rem}
-  #como-funciona .flow::before,#como-funciona .flow::after{left:25px;top:26px}
-  #como-funciona .flow::before{bottom:26px}
-  #como-funciona .flow::after{height:calc((100% - 52px)*var(--prog))}
-  #como-funciona .when{margin:0 0 8px;font-size:.75rem;padding:4px 10px}
-  #como-funciona .flow h3{font-size:1.3rem;margin-bottom:6px}
-  #como-funciona .flow p{font-size:.97rem;line-height:1.5;max-width:60ch}
-  #como-funciona h2{font-size:clamp(1.8rem,2.6vw,2.3rem)}
-}
+/* como funciona: 4 cards claros em grade 2x2 */
+#como-funciona .g{grid-template-columns:1fr;gap:44px}
+#como-funciona .side{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;position:static;margin:0}
+#como-funciona h2{font-size:clamp(1.9rem,3vw,2.6rem);max-width:none}
+#como-funciona .side .cta-row{margin:0;flex-wrap:nowrap}
+#como-funciona .main>ol.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;background:none;border:0;box-shadow:none;padding:0}
+#como-funciona .flow li{display:flex;flex-direction:column;gap:20px;background:#fff;border:1px solid var(--hl2);border-radius:26px;box-shadow:var(--panel-sh);padding:32px 34px 34px;position:relative;overflow:hidden}
+#como-funciona .flow li:first-child{border-top:1px solid var(--hl2)!important}
+#como-funciona .flow .n{width:48px;height:48px;font-size:1.15rem;margin:0}
+#como-funciona .when{display:inline-block;font-style:normal;font-size:.76rem;font-weight:600;color:#1257c4;background:#eaf2ff;padding:5px 12px;border-radius:99px;margin:0 0 12px}
+#como-funciona .flow h3{font-size:1.45rem;line-height:1.12;letter-spacing:-.03em;margin:0 0 8px;color:var(--navy)}
+#como-funciona .flow p{font-size:1rem;line-height:1.6;max-width:none;color:#41567a}
+@media(max-width:900px){#como-funciona .main>ol.flow{grid-template-columns:1fr;gap:16px}#como-funciona .flow li{padding:26px 24px;gap:16px}#como-funciona .side{display:block}#como-funciona .side .cta-row{margin-top:24px;flex-direction:column;align-items:stretch;gap:14px}#como-funciona .side .cta-row .btn{width:100%;justify-content:center}#como-funciona .seal{justify-content:center}}
+#como-funciona .flow li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;row-gap:0;align-content:start;padding:26px 30px 28px}
+#como-funciona .flow li>div{display:contents}
+#como-funciona .flow .n{width:44px;height:44px;font-size:1.05rem;grid-column:1;grid-row:1;margin-bottom:18px}
+#como-funciona .when{grid-column:2;grid-row:1;align-self:center;justify-self:start;margin:0 0 18px}
+#como-funciona .flow h3{grid-column:1/-1;grid-row:2;font-size:1.35rem}
+#como-funciona .flow p{grid-column:1/-1;grid-row:3;font-size:.98rem;line-height:1.55}
+#como-funciona{padding-top:calc(var(--w) + 48px)!important;padding-bottom:calc(64px + var(--w))!important}
