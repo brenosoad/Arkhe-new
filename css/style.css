@@ -1477,3 +1477,7 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 #modulos .mp-top .mp-tag{align-self:center;margin:0!important}
 }
 #modulos .mp-text{text-wrap:balance}
+/* celular: por enquanto só até "5 módulos ligados às 6 ferramentas" (resto em revisão) */
+@media(max-width:720px){
+#matrix,#mentores,#pais,#planos,#duvidas,.comm-blk,.blk.final,footer.foot{display:none!important}
+}
