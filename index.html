@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261217af" />
+  <link rel="stylesheet" href="css/style.css?v=20261217ag" />
 
   <script type="application/ld+json">
   {
@@ -197,8 +197,8 @@
           <p class="lead">Tudo o que decide a sua nota além da matéria. Escolha uma para ver o que você aprende.</p>
         </div>
         <div class="main tools-grid">
-          <figure class="berg" aria-hidden="true">
-            <svg viewBox="0 0 400 520" role="img">
+          <figure class="berg">
+            <div class="berg-art"><svg viewBox="0 0 400 520" aria-hidden="true">
               <defs>
                 <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecf4ff"/><stop offset="1" stop-color="#cfe2fb"/></linearGradient>
                 <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e7fc"/><stop offset="1" stop-color="#7fa9e3"/></linearGradient>
@@ -231,11 +231,18 @@
                 <circle data-i="0" cx="200" cy="228" r="6"/><circle data-i="1" cx="262" cy="258" r="6"/><circle data-i="2" cx="148" cy="290" r="6"/>
                 <circle data-i="3" cx="222" cy="336" r="6"/><circle data-i="4" cx="172" cy="396" r="6"/><circle data-i="5" cx="216" cy="448" r="6"/>
               </g>
-              <g id="bergTag" aria-hidden="true"><rect rx="14" height="28" fill="#fff" stroke="#cfe0f8"/><text y="19" class="pl tg"></text></g>
-              
-            </svg>
+              </svg></div>
             <figcaption class="depth" aria-hidden="true"><span>Superfície</span><i><b></b></i><span>Base</span></figcaption>
           </figure>
+          <div class="tcard" id="tcard" aria-live="polite" hidden>
+            <div class="tcard-top"><span class="tc-num"></span><em class="tc-mod"></em></div>
+            <h3 class="tc-title"></h3>
+            <p class="tc-text"></p>
+            <div class="tcard-nav">
+              <div class="tc-tabs" role="tablist" aria-label="Ferramentas"></div>
+              <div class="tc-arrows"><button type="button" class="tc-prev" aria-label="Ferramenta anterior">←</button><button type="button" class="tc-next" aria-label="Próxima ferramenta">→</button></div>
+            </div>
+          </div>
           <ul class="tools" id="tools">
             <li><button class="tool on" data-i="0"><b>Metodologia de estudo</b><em>Módulo M2</em><span>Como estudar para lembrar na prova, e não só para sentir que estudou.</span></button></li>
             <li><button class="tool" data-i="1"><b>Revisão</b><em>Módulo M2</em><span>Revisar no tempo certo, com o caderno de erros e as listas de revisão da Matrix, para não esquecer o que já estudou.</span></button></li>
@@ -487,6 +494,6 @@
 
   <a href="https://wa.me/5516997154385" target="_blank" rel="noopener" class="chat-fab" aria-label="Dúvidas? Fale com a gente"><i><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></i><span>Dúvidas? Fale com a gente</span></a>
 
-  <script src="js/main.js?v=20261217af"></script>
+  <script src="js/main.js?v=20261217ag"></script>
 </body>
 </html>

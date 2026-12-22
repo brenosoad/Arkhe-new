@@ -44,19 +44,6 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   });
   links.forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }));
 
-  /* ferramentas: lista e iceberg respondem juntos */
-  const rows = $$('#tools .tool'), dots = $$('#bergDots circle');
-  const pick = i => {
-    rows.forEach((r, n) => r.classList.toggle('on', n === i));
-    dots.forEach((d, n) => d.classList.toggle('on', n === i));
-  };
-  rows.forEach((r, n) => {
-    r.addEventListener('click', () => pick(n));
-    r.addEventListener('mouseenter', () => pick(n));
-    r.addEventListener('focus', () => pick(n));
-  });
-  pick(0);
-
   /* faq: um aberto por vez */
   const ds = $$('#faq details');
   ds.forEach(d => d.addEventListener('toggle', () => { if (d.open) ds.forEach(o => { if (o !== d) o.open = false; }); }));
@@ -161,39 +148,54 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   });
 })();
 
-/* ferramentas: o iceberg acompanha a lista (mesmo tamanho) e marca o item que está na tela */
+/* ferramentas: números no iceberg ligados por linhas; cada número abre o card da ferramenta */
 (function () {
-  const list = document.getElementById('tools'), box = document.querySelector('#ferramentas .berg');
-  if (!list || !box) return;
+  const list = document.getElementById('tools'), box = document.querySelector('#ferramentas .berg'), card = document.getElementById('tcard');
+  if (!list || !box || !card) return;
   const rows = [...list.querySelectorAll('.tool')], dots = [...document.querySelectorAll('#bergDots circle')];
-  const tag = document.getElementById('bergTag'), tagRect = tag && tag.querySelector('rect'), tagText = tag && tag.querySelector('text');
-  const wide = matchMedia('(min-width: 1100px)');
-  let tagFor = -1, manualAt = 0;
-  const placeTag = i => {
-    if (!tag || !dots[i] || tagFor === i) return;
-    tagFor = i;
-    tagText.textContent = rows[i].querySelector('b').textContent;
-    const w = tagText.getComputedTextLength() + 28, cx = +dots[i].getAttribute('cx'), cy = +dots[i].getAttribute('cy');
-    const x = Math.max(8, cx + 20 + w <= 392 ? cx + 20 : cx - 20 - w);
-    tagRect.setAttribute('width', w); tagText.setAttribute('x', 14);
-    tag.style.transform = `translate(${x}px, ${cy - 14}px)`;
+  const art = box.querySelector('.berg-art'), svg = art.querySelector('svg'), ns = 'http://www.w3.org/2000/svg';
+  const pts = dots.map(d => [+d.getAttribute('cx'), +d.getAttribute('cy')]);
+  const g = document.createElementNS(ns, 'g'); g.setAttribute('id', 'bergLines');
+  const segs = pts.slice(1).map((p, i) => {
+    const l = document.createElementNS(ns, 'line');
+    l.setAttribute('x1', pts[i][0]); l.setAttribute('y1', pts[i][1]); l.setAttribute('x2', p[0]); l.setAttribute('y2', p[1]);
+    g.appendChild(l); return l;
+  });
+  svg.insertBefore(g, svg.querySelector('#bergDots'));
+  const data = rows.map(r => ({ t: r.querySelector('b').textContent, m: r.querySelector('em').textContent, d: r.querySelector('span').textContent }));
+  const tabs = card.querySelector('.tc-tabs');
+  const pins = pts.map((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pin'; b.textContent = i + 1;
+    b.style.setProperty('--x', p[0] / 4); b.style.setProperty('--y', p[1] / 5.2);
+    b.setAttribute('aria-label', 'Ferramenta ' + (i + 1) + ': ' + data[i].t);
+    b.addEventListener('click', () => show(i));
+    art.appendChild(b); return b;
+  });
+  const tabBtns = data.map((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tc-tab'; b.textContent = i + 1; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', data[i].t);
+    b.addEventListener('click', () => show(i));
+    tabs.appendChild(b); return b;
+  });
+  let cur = -1;
+  const show = i => {
+    if (i === cur) return;
+    cur = i;
+    pins.forEach((p, n) => { p.classList.toggle('on', n === i); p.setAttribute('aria-pressed', n === i); });
+    tabBtns.forEach((p, n) => { p.classList.toggle('on', n === i); p.setAttribute('aria-selected', n === i); });
+    segs.forEach((l, n) => l.classList.toggle('done', n < i));
+    card.querySelector('.tc-num').textContent = String(i + 1).padStart(2, '0');
+    card.querySelector('.tc-mod').textContent = data[i].m;
+    card.querySelector('.tc-title').textContent = data[i].t;
+    card.querySelector('.tc-text').textContent = data[i].d;
+    box.style.setProperty('--p', (i / (data.length - 1)).toFixed(3));
+    card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
   };
-  const setActive = i => {
-    rows.forEach((r, n) => r.classList.toggle('on', n === i));
-    dots.forEach((d, n) => d.classList.toggle('on', n === i));
-    placeTag(i);
-    box.style.setProperty('--p', (i / (rows.length - 1)).toFixed(3));
-  };
-  const onScroll = () => {
-    if (!wide.matches || Date.now() - manualAt < 1400) return;
-    const line = innerHeight * 0.45;
-    const cs = rows.map(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2; });
-    let i = 0;
-    cs.forEach((c, n) => { if (line >= c - (cs[1] - cs[0]) / 2) i = n; });
-    setActive(i);
-  };
-  rows.forEach((row, i) => row.addEventListener('click', () => { manualAt = Date.now(); setActive(i); }));
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+  card.querySelector('.tc-prev').addEventListener('click', () => show((cur + data.length - 1) % data.length));
+  card.querySelector('.tc-next').addEventListener('click', () => show((cur + 1) % data.length));
+  card.hidden = false;
+  document.documentElement.classList.add('js-tools');
+  show(0);
 })();

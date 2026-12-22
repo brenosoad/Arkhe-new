@@ -889,3 +889,43 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 /* pontos do iceberg: tamanho fixo, só muda o brilho */
 #bergDots circle{r:7;stroke:none;transition:opacity .3s}
 #bergDots circle.on{r:7;stroke:none;opacity:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.95))}
+
+/* ferramentas: números no iceberg + card individual */
+.berg-art{position:relative}
+.js-tools .tools{display:none}
+#ferramentas .berg{position:static;max-width:430px}
+#ferramentas .tools-grid{align-items:stretch}
+#bergDots{display:none}
+#bergLines line{stroke:#fff;stroke-opacity:.5;stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round;transition:stroke-opacity .4s}
+#bergLines line.done{stroke-opacity:.95;stroke-dasharray:none;stroke-width:2.5}
+.pin{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;border-radius:50%;background:#fff;color:#0b1f4b;font:700 .92rem var(--hd);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 14px -4px rgba(5,25,80,.55);transition:background .3s,color .3s,box-shadow .3s}
+.pin:hover{box-shadow:0 0 0 5px rgba(255,255,255,.45),0 6px 14px -4px rgba(5,25,80,.55)}
+.pin.on{background:#1a74ec;color:#fff;box-shadow:0 0 0 4px #fff,0 0 0 9px rgba(255,255,255,.35),0 10px 20px -6px rgba(5,25,80,.7)}
+.pin:focus-visible,.tc-tab:focus-visible,.tcard button:focus-visible{outline:3px solid #1a74ec;outline-offset:3px}
+.tcard{display:flex;flex-direction:column;background:#fff;border:1px solid #dce9fb;border-radius:28px;padding:44px 44px 34px;box-shadow:var(--panel-sh);position:relative;overflow:hidden}
+.tcard::after{content:"";position:absolute;right:-60px;bottom:-50px;width:260px;aspect-ratio:1;background:linear-gradient(160deg,rgba(26,116,236,.14),rgba(10,63,158,.04));-webkit-mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat;mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat;pointer-events:none}
+.tcard>*{position:relative;z-index:1}
+.tcard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.tc-num{font:800 clamp(3.4rem,6vw,5rem)/1 var(--hd);letter-spacing:-.05em;color:#dcebff}
+.tcard-top em{font-style:normal;padding:7px 14px;border-radius:99px;background:#1a74ec;color:#fff;font-size:.8rem;font-weight:600}
+.tc-title{font:700 clamp(1.8rem,2.8vw,2.4rem)/1.08 var(--hd);letter-spacing:-.035em;color:var(--navy);margin:0 0 18px}
+.tc-text{font-size:1.15rem;line-height:1.65;color:#41567a;max-width:46ch;margin:0}
+.tcard-nav{margin-top:auto;padding-top:40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tc-tabs{display:flex;gap:8px}
+.tc-tab{width:38px;height:38px;border-radius:50%;border:1px solid #d3e3f8;background:#f3f8ff;color:#1a74ec;font:700 .85rem var(--hd);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.tc-tab:hover{background:#dcebff}
+.tc-tab.on{background:#1a74ec;border-color:#1a74ec;color:#fff}
+.tc-arrows{display:flex;gap:8px}
+.tc-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid #cfe0f8;background:#fff;color:#0b1f4b;font-size:1.1rem;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.tc-arrows button:hover{background:#0b1f4b;color:#fff;border-color:#0b1f4b}
+.tcard.swap .tc-title,.tcard.swap .tc-text,.tcard.swap .tc-num,.tcard.swap .tcard-top em{animation:tcIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+.tcard.swap .tc-text{animation-delay:.06s}
+@keyframes tcIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tcard.swap *{animation:none!important}}
+@media(max-width:1099px){#ferramentas .berg{margin:0 auto}.tcard{padding:34px 26px 26px}.tcard-nav{flex-wrap:wrap}}
+@media(max-width:640px){.pin{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:.82rem}.tc-tab{width:34px;height:34px}}
+.tcard .tc-title{font-family:var(--hd);font-weight:700;font-size:clamp(2rem,3.2vw,2.8rem);line-height:1.05;letter-spacing:-.04em;margin:0 0 20px}
+.tcard .tc-text{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.6}
+.tcard-top{margin-bottom:auto}
+.tcard .tc-title{margin-top:40px}
+.depth b{margin-left:-7px}
