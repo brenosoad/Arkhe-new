@@ -207,8 +207,20 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const mq = window.matchMedia('(min-width:1100px) and (min-height:760px) and (prefers-reduced-motion:no-preference)');
   const stage = grid.closest('.g') || grid, run = document.createElement('div'); run.className = 'tools-run';
   stage.parentNode.insertBefore(run, stage); run.appendChild(stage);
+  const mqm = window.matchMedia('(max-width:720px) and (min-height:600px) and (prefers-reduced-motion:no-preference)');
+  const spacer = document.createElement('div'); spacer.className = 'tools-spacer'; spacer.setAttribute('aria-hidden', 'true'); stage.appendChild(spacer);
   let last = -1;
   const tick = () => {
+    if (mqm.matches && !mq.matches) {
+      run.classList.remove('on'); run.classList.add('m');
+      const T = parseFloat(getComputedStyle(grid).top) || 0, H = grid.offsetHeight, S = spacer.offsetHeight,
+        gap = parseFloat(getComputedStyle(stage).rowGap) || 0, st = spacer.getBoundingClientRect().top,
+        a = T + H + gap, b = T + H - S, p = (a - st) / (a - b);
+      if (p >= 0 && p < 1) { const i = Math.min(pins.length - 1, Math.floor(p * pins.length)); if (i !== last) { last = i; pins[i].click(); } }
+      else if (p >= 1 && last !== pins.length - 1) { last = pins.length - 1; pins[last].click(); }
+      return;
+    }
+    run.classList.remove('m');
     if (!mq.matches) { run.classList.remove('on'); return; }
     run.classList.add('on');
     const r = run.getBoundingClientRect(), total = r.height - innerHeight;
@@ -320,8 +332,24 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const mq = window.matchMedia('(min-width:1000px) and (min-height:860px) and (prefers-reduced-motion:no-preference)');
   const run = document.createElement('div'); run.className = 'mod-run';
   stage.parentNode.insertBefore(run, stage); run.appendChild(stage);
+  const wrap = sec.querySelector('.mod-wrap'), mqm = window.matchMedia('(max-width:720px) and (min-height:600px) and (prefers-reduced-motion:no-preference)');
+  let box = null, spacer = null;
+  if (wrap) {
+    box = document.createElement('div'); box.className = 'mod-stage';
+    wrap.parentNode.insertBefore(box, wrap); box.appendChild(wrap);
+    spacer = document.createElement('div'); spacer.className = 'mod-spacer'; spacer.setAttribute('aria-hidden', 'true'); box.appendChild(spacer);
+  }
   let last = -1;
   const tick = () => {
+    if (wrap && mqm.matches && !mq.matches) {
+      run.classList.remove('on'); run.classList.add('m');
+      const T = parseFloat(getComputedStyle(wrap).top) || 0, H = wrap.offsetHeight, S = spacer.offsetHeight,
+        st = spacer.getBoundingClientRect().top, p = (T + H - st) / S;
+      if (p >= 0 && p < 1) { const i = Math.min(tabs.length - 1, Math.floor(p * tabs.length)); if (i !== last) { last = i; tabs[i].click(); } }
+      else if (p >= 1 && last !== tabs.length - 1) { last = tabs.length - 1; tabs[last].click(); }
+      return;
+    }
+    run.classList.remove('m');
     run.classList.toggle('on', mq.matches);
     if (!mq.matches) return;
     const r = run.getBoundingClientRect(), total = r.height - innerHeight;
