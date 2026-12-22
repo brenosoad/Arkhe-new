@@ -1191,3 +1191,27 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 #modulos .pair ul.plain li,#modulos .pair>div:last-child p{font-size:1rem;line-height:1.45;font-weight:400}
 #modulos .pair ul.plain li b{font-weight:400;color:inherit}
 #modulos .pair>div:last-child p b{font-weight:400;color:inherit}
+#modulos .pair ul.plain li>span{text-wrap:balance;max-width:17ch}
+/* benefícios: até 2 linhas */
+#modulos .pair{grid-template-columns:minmax(0,9fr) minmax(0,3fr)}
+#modulos .pair ul.plain li>span{max-width:none}
+#modulos .pair ul.plain li,#modulos .pair ul.plain li:hover{padding:4px 12px 4px 16px}
+#modulos .pair ul.plain li:first-child{padding-left:0}
+#modulos .pair ul.plain li,#modulos .pair>div:last-child p{font-size:.95rem}
+#modulos .pair ul.plain li,#modulos .pair ul.plain li:hover{padding:4px 6px 4px 14px}
+#modulos .pair ul.plain li:first-child{padding-left:0}
+#modulos .pair ul.plain li,#modulos .pair>div:last-child p{font-size:.92rem}
+#modulos .pair ul.plain li>span{text-wrap:wrap}
+#modulos .pair ul.plain li>span{text-wrap:balance}
+#modulos .pair{grid-template-columns:minmax(0,17fr) minmax(0,7fr)}
+#modulos .pair>div:last-child{padding:22px 26px}
+#modulos .pair>div:last-child p{text-wrap:balance}
+#modulos .pair{grid-template-columns:minmax(0,18fr) minmax(0,6fr)}
+#modulos .pair>div:last-child{padding:22px 24px}
+#modulos .pair ul.plain li,#modulos .pair ul.plain li:hover{padding:4px 4px 4px 12px}
+#modulos .pair ul.plain li:first-child{padding-left:0}
+#modulos .pair{grid-template-columns:minmax(0,17.4fr) minmax(0,6.6fr)}
+#modulos .pair>div:last-child{padding:22px 24px}
+#modulos .pair>div:last-child p{text-wrap:wrap}
+#modulos .pair>div:last-child{padding:22px 18px 22px 24px}#modulos .pair>div:last-child p{font-size:.9rem}
+#modulos .pair ul.plain li{font-size:.9rem}
