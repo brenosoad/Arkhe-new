@@ -933,7 +933,7 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 /* ferramentas: palco fixo enquanto os números descem com a rolagem */
 @media(min-width:1100px) and (prefers-reduced-motion:no-preference){
   .tools-run.on{height:calc(100vh + 5*38vh)}
-  .tools-run.on .tools-grid{position:sticky;top:calc(50vh - 300px);align-items:center}
+  .tools-run.on>.g{position:sticky;top:86px}
 }
 /* card das ferramentas: mais compacto, sem número gigante */
 #ferramentas .tools-grid{align-items:center}
@@ -954,3 +954,13 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 .depth.drag b{cursor:grabbing;box-shadow:0 0 0 3px #1a74ec,0 0 0 9px rgba(26,116,236,.22),0 4px 10px rgba(10,55,134,.35)}
 .depth.drag b{transition-duration:.12s}
 .depth i:focus-visible{outline:3px solid #1a74ec;outline-offset:8px}
+@media(min-width:1100px) and (min-height:760px) and (prefers-reduced-motion:no-preference){
+  .tools-run.on .side{margin-bottom:22px}
+  .tools-run.on .side .lead{max-width:none;margin-top:10px}
+  .tools-run.on #ferramentas .berg,#ferramentas .tools-run.on .berg{max-width:min(430px,calc((100vh - 330px)*.77))}
+}
+@media(min-width:1100px) and (min-height:760px) and (prefers-reduced-motion:no-preference){
+  .tools-run.on>.g{top:92px;row-gap:0;gap:0}
+  .tools-run.on .side{margin-bottom:0}
+  .tools-run.on .tools-grid{margin-top:0}
+}

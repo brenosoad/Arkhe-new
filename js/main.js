@@ -204,9 +204,9 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 (function () {
   const grid = document.querySelector('#ferramentas .tools-grid'), pins = document.querySelectorAll('#ferramentas .pin');
   if (!grid || pins.length < 2) return;
-  const mq = window.matchMedia('(min-width:1100px) and (prefers-reduced-motion:no-preference)');
-  const run = document.createElement('div'); run.className = 'tools-run';
-  grid.parentNode.insertBefore(run, grid); run.appendChild(grid);
+  const mq = window.matchMedia('(min-width:1100px) and (min-height:760px) and (prefers-reduced-motion:no-preference)');
+  const stage = grid.closest('.g') || grid, run = document.createElement('div'); run.className = 'tools-run';
+  stage.parentNode.insertBefore(run, stage); run.appendChild(stage);
   let last = -1;
   const tick = () => {
     if (!mq.matches) { run.classList.remove('on'); return; }
