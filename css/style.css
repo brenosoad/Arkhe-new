@@ -1163,3 +1163,31 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 #modulos .pair>div:last-child h3{font-size:clamp(1.7rem,2.4vw,2.1rem);line-height:1;letter-spacing:-.045em;margin:0 0 16px}
 #modulos .pair>div:last-child h3::before{display:none}
 #modulos .pair>div:last-child p{font-size:1.05rem;line-height:1.55}
+/* benefícios refinado */
+#modulos .pair>div:first-child h3,#modulos .pair>div:last-child h3{font-size:1.45rem;line-height:1.1;letter-spacing:-.03em;font-weight:700;margin:0 0 18px}
+#modulos .pair>div:first-child,#modulos .pair>div:last-child{padding:26px 30px}
+#modulos .pair ul.plain{gap:10px}
+#modulos .pair ul.plain li{background:#f3f8ff;border:0;box-shadow:none;border-radius:14px;min-height:64px;padding:12px 16px;gap:14px;font-size:.98rem;font-weight:500;line-height:1.35}
+#modulos .pair ul.plain li:hover{transform:none;background:#e9f2ff}
+#modulos .pair ul.plain li::after{display:none}
+#modulos .pair ul.plain li::before{width:40px;height:40px;border-radius:11px;box-shadow:none;background-size:20px 20px,100% 100%}
+/* benefícios minimalista */
+#modulos .pair ul.plain{gap:0 44px}
+#modulos .pair ul.plain li,#modulos .pair ul.plain li:hover{background:none;border:0;border-bottom:1px solid #e4ecf8;border-radius:0;min-height:0;padding:16px 0;gap:14px;font-size:1rem;font-weight:400;color:#1c2f55;transform:none}
+#modulos .pair ul.plain li:nth-child(n+3){border-bottom:0}
+#modulos .pair ul.plain li::before,#modulos .pair ul.plain li:nth-child(n)::before{width:8px;height:8px;border-radius:50%;background:#1a74ec;background-image:none;box-shadow:none}
+/* benefícios colunas */
+#modulos .pair ul.plain{grid-template-columns:repeat(4,1fr);gap:0}
+#modulos .pair ul.plain li,#modulos .pair ul.plain li:hover{flex-direction:column;align-items:flex-start;gap:14px;padding:4px 18px 4px 20px;border:0;border-left:1px solid #dfe9f7;font-size:.98rem;line-height:1.4;font-weight:400}
+#modulos .pair ul.plain li:first-child{border-left:0;padding-left:0}
+#modulos .pair ul.plain li:nth-child(n+3){border-bottom:0}
+#modulos .pair ul.plain li::before,#modulos .pair ul.plain li:nth-child(n)::before{width:30px;height:30px;border-radius:0;background-color:transparent;background-size:30px 30px;background-repeat:no-repeat;background-position:left center}
+@media(max-width:900px){#modulos .pair ul.plain{grid-template-columns:1fr 1fr;gap:18px 0}#modulos .pair ul.plain li:nth-child(3){border-left:0;padding-left:0}}
+#modulos .pair ul.plain li:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231257c4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M3.5 10h17'/%3E%3C/svg%3E")}
+#modulos .pair ul.plain li:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231257c4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='6' width='13' height='12' rx='3'/%3E%3Cpath d='m15.5 10.5 6-3.5v10l-6-3.5z'/%3E%3C/svg%3E")}
+#modulos .pair ul.plain li:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231257c4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6'/%3E%3C/svg%3E")}
+#modulos .pair ul.plain li:nth-child(4)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231257c4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z'/%3E%3Cpath d='M8.5 11h7M8.5 14h4'/%3E%3C/svg%3E")}
+/* padrão de texto benefícios/garantia */
+#modulos .pair ul.plain li,#modulos .pair>div:last-child p{font-size:1rem;line-height:1.45;font-weight:400}
+#modulos .pair ul.plain li b{font-weight:400;color:inherit}
+#modulos .pair>div:last-child p b{font-weight:400;color:inherit}
