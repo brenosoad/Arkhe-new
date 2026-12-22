@@ -964,3 +964,11 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
   .tools-run.on .side{margin-bottom:0}
   .tools-run.on .tools-grid{margin-top:0}
 }
+/* frase de fechamento: painel escuro */
+#ferramentas .statement{width:min(1216px,calc(100% - 64px));margin:90px auto 0;padding:68px 72px;border-radius:32px;background:linear-gradient(135deg,#0d3a91 0%,#0a2a6b 55%,#081b4a 100%);box-shadow:0 40px 80px -40px rgba(8,27,74,.65);overflow:hidden;position:relative;isolation:isolate;font-weight:600;letter-spacing:-.035em;line-height:1.1;color:#fff;text-wrap:balance}
+#ferramentas .statement::before{content:"";position:absolute;left:72px;top:0;width:56px;height:5px;border-radius:0 0 5px 5px;background:#4fa8ff}
+#ferramentas .statement::after{content:"";position:absolute;right:-70px;bottom:-90px;width:460px;aspect-ratio:1;z-index:-1;background:linear-gradient(160deg,rgba(120,180,255,.28),rgba(120,180,255,.04));-webkit-mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat;mask:url(../assets/images/logo-iceberg.png) center/contain no-repeat}
+#ferramentas .statement span{display:block;font-size:clamp(1.3rem,2.2vw,1.85rem);font-weight:500;color:#a9c4f0;letter-spacing:-.02em;margin-bottom:14px;max-width:30ch}
+#ferramentas .statement strong{display:block;font-weight:700;font-size:clamp(2rem,4.6vw,3.9rem);max-width:18ch}
+@media(max-width:700px){#ferramentas .statement{width:calc(100% - 32px);padding:52px 28px 40px;border-radius:24px;margin-top:56px}#ferramentas .statement::before{left:28px}#ferramentas .statement::after{width:280px;right:-60px}}
+#ferramentas .statement::before{display:none}
