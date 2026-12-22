@@ -240,3 +240,15 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (k) { e.preventDefault(); go(cur() + k); }
   });
 })();
+
+/* como funciona: cards entram em sequência e repetem ao voltar à seção */
+(function () {
+  const sec = document.getElementById('como-funciona'), ol = sec && sec.querySelector('.flow');
+  if (!ol) return;
+  sec.classList.add('cf-anim');
+  const tick = () => {
+    const r = sec.getBoundingClientRect(), vis = r.top < innerHeight * .72 && r.bottom > innerHeight * .25;
+    sec.classList.toggle('cf-in', vis);
+  };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+})();
