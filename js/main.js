@@ -218,3 +218,25 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   };
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
 })();
+
+/* ferramentas: barra Superfície–Base arrastável */
+(function () {
+  const bar = document.querySelector('#ferramentas .depth i'), pins = document.querySelectorAll('#ferramentas .pin');
+  if (!bar || pins.length < 2) return;
+  const n = pins.length, cap = bar.parentNode;
+  cap.removeAttribute('aria-hidden');
+  bar.setAttribute('role', 'slider'); bar.tabIndex = 0;
+  bar.setAttribute('aria-label', 'Profundidade'); bar.setAttribute('aria-valuemin', 1); bar.setAttribute('aria-valuemax', n);
+  const cur = () => [...pins].findIndex(p => p.classList.contains('on'));
+  const go = i => { i = Math.max(0, Math.min(n - 1, i)); pins[i].click(); bar.setAttribute('aria-valuenow', i + 1); };
+  const at = e => { const r = bar.getBoundingClientRect(); go(Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (n - 1))); };
+  let drag = false;
+  bar.addEventListener('pointerdown', e => { drag = true; bar.setPointerCapture(e.pointerId); cap.classList.add('drag'); at(e); });
+  bar.addEventListener('pointermove', e => { if (drag) at(e); });
+  const end = () => { drag = false; cap.classList.remove('drag'); };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+  bar.addEventListener('keydown', e => {
+    const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (k) { e.preventDefault(); go(cur() + k); }
+  });
+})();
