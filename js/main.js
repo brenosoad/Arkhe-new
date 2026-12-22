@@ -331,3 +331,6 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   };
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
 })();
+
+/* módulos: benefícios com texto em um único bloco */
+document.querySelectorAll('#modulos .pair ul.plain li').forEach(li => { li.innerHTML = '<span>' + li.innerHTML + '</span>'; });
