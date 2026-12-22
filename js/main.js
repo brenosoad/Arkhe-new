@@ -199,17 +199,25 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     raf = cur === target ? 0 : requestAnimationFrame(tick);
   };
   const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const camFor = i => Math.max(0, Math.min(MAX, +dots[i].getAttribute('cy') - H / 2));
   const onScroll = () => {
     if (!wide.matches || Date.now() - manualAt < 1400) return;
-    const r = list.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (innerHeight * 0.45 - r.top) / r.height));
-    target = p * MAX;
-    setActive(Math.min(rows.length - 1, Math.floor(p * rows.length)));
+    const line = innerHeight * 0.45;
+    const cs = rows.map(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2; });
+    let f = 0;
+    if (line >= cs[cs.length - 1]) f = rows.length - 1;
+    else if (line > cs[0]) {
+      const i = cs.findIndex((c, n) => line < cs[n + 1]);
+      f = i + (line - cs[i]) / (cs[i + 1] - cs[i]);
+    }
+    const i0 = Math.floor(f), i1 = Math.min(rows.length - 1, i0 + 1), t = f - i0;
+    target = camFor(i0) + (camFor(i1) - camFor(i0)) * t;
+    setActive(Math.round(f));
     go();
   };
   rows.forEach((row, i) => row.addEventListener('click', () => {
     manualAt = Date.now();
-    target = Math.max(0, Math.min(MAX, +dots[i].getAttribute('cy') - H / 2));
+    target = camFor(i);
     setActive(i); go();
   }));
   addEventListener('scroll', onScroll, { passive: true });
