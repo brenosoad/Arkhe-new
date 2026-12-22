@@ -1020,3 +1020,17 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 #como-funciona .when{margin:2px 0 10px}
 #como-funciona .flow p{line-height:1.55}
 @media(max-width:900px){#como-funciona{padding-top:64px;padding-bottom:calc(64px + var(--w))}#como-funciona .flow li{grid-template-columns:48px 1fr;gap:18px;padding-bottom:36px}#como-funciona .flow .n{width:48px;height:48px;font-size:1.15rem}#como-funciona .flow::before,#como-funciona .flow::after{left:23px;top:24px}#como-funciona .flow::before{bottom:24px}#como-funciona .flow::after{height:calc((100% - 48px)*var(--prog))}}
+/* como funciona: trilha em pé, bem compacta */
+@media(min-width:1000px){
+  #como-funciona{padding-top:20px;padding-bottom:calc(52px + var(--w))}
+  #como-funciona .g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px}
+  #como-funciona .flow li{grid-template-columns:52px 1fr;gap:24px;padding-bottom:26px}
+  #como-funciona .flow .n{width:52px;height:52px;font-size:1.15rem}
+  #como-funciona .flow::before,#como-funciona .flow::after{left:25px;top:26px}
+  #como-funciona .flow::before{bottom:26px}
+  #como-funciona .flow::after{height:calc((100% - 52px)*var(--prog))}
+  #como-funciona .when{margin:0 0 8px;font-size:.75rem;padding:4px 10px}
+  #como-funciona .flow h3{font-size:1.3rem;margin-bottom:6px}
+  #como-funciona .flow p{font-size:.97rem;line-height:1.5;max-width:60ch}
+  #como-funciona h2{font-size:clamp(1.8rem,2.6vw,2.3rem)}
+}
