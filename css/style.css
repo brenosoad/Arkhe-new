@@ -884,3 +884,5 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 @keyframes bubUp{0%{transform:translateY(30px);opacity:0}15%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bub circle{animation:none;opacity:.6}}
 #ferramentas .berg{top:max(96px,calc(50vh - 250px))}
+.depth b{transition:left .45s cubic-bezier(.2,.8,.2,1)}
+.berg svg{transition:none}
