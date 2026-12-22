@@ -886,3 +886,6 @@ html.js-anim #video:not(.vplay) .side .btn{opacity:0;transform:translateY(22px) 
 #ferramentas .berg{top:max(96px,calc(50vh - 250px))}
 .depth b{transition:left .45s cubic-bezier(.2,.8,.2,1)}
 .berg svg{transition:none}
+/* pontos do iceberg: tamanho fixo, só muda o brilho */
+#bergDots circle{r:7;stroke:none;transition:opacity .3s}
+#bergDots circle.on{r:7;stroke:none;opacity:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.95))}

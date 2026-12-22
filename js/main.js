@@ -172,7 +172,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const placeTag = i => {
     if (!tag || !dots[i] || tagFor === i) return;
     tagFor = i;
-    tagText.textContent = String(i + 1).padStart(2, '0') + '  ' + rows[i].querySelector('b').textContent;
+    tagText.textContent = rows[i].querySelector('b').textContent;
     const w = tagText.getComputedTextLength() + 28, cx = +dots[i].getAttribute('cx'), cy = +dots[i].getAttribute('cy');
     const x = Math.max(8, cx + 20 + w <= 392 ? cx + 20 : cx - 20 - w);
     tagRect.setAttribute('width', w); tagText.setAttribute('x', 14);
