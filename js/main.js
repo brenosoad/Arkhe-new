@@ -264,3 +264,70 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   };
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
 })();
+
+/* módulos: abas à esquerda, detalhe à direita */
+(function () {
+  const tb = document.querySelector('#modulos .syl'), main = tb && tb.parentNode;
+  if (!tb) return;
+  const rows = [...tb.querySelectorAll('tbody tr')].map(r => ({
+    m: r.querySelector('th b').textContent,
+    t: r.querySelector('th').lastChild.textContent.trim(),
+    d: r.querySelector('td').textContent.trim(),
+    f: r.querySelectorAll('td')[1].textContent.split(',').map(s => s.trim()).filter(Boolean)
+  }));
+  const S = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const ICON = [
+    S('<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9 15 2 2 4-4"/>'),
+    S('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h6M9 12h4"/>'),
+    S('<path d="M3 9h10a3 3 0 1 0-3-3"/><path d="M3 14h14a3 3 0 1 1-3 3"/><path d="M3 19h6"/>'),
+    S('<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/>'),
+    S('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="8" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6"/>')
+  ];
+  const wrap = document.createElement('div'); wrap.className = 'mod-wrap';
+  wrap.innerHTML = '<div class="mod-tabs" role="tablist" aria-label="Módulos"></div><div class="mod-panel" role="tabpanel" aria-live="polite"><div class="mp-top"><span class="mp-ico"></span><span class="mp-tag"></span></div><span class="mp-bg" aria-hidden="true"></span><h3 class="mp-title"></h3><p class="mp-text"></p><div class="mp-tools"><small>Ferramentas</small><div class="mp-chips"></div></div></div>';
+  main.insertBefore(wrap, tb);
+  const tabs = wrap.querySelector('.mod-tabs'), panel = wrap.querySelector('.mod-panel');
+  const btns = rows.map((r, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab');
+    b.innerHTML = '<em class="ti">' + ICON[i] + '</em><span><b>' + r.m + '</b>' + r.t + '</span><i aria-hidden="true">→</i>';
+    b.addEventListener('click', () => show(i));
+    b.addEventListener('keydown', e => {
+      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); const n = (i + k + rows.length) % rows.length; show(n); btns[n].focus(); }
+    });
+    tabs.appendChild(b); return b;
+  });
+  let cur = -1;
+  const show = i => {
+    if (i === cur) return; cur = i; const r = rows[i];
+    btns.forEach((b, n) => { b.classList.toggle('on', n === i); b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; });
+    panel.querySelector('.mp-tag').textContent = 'Módulo ' + r.m;
+    panel.querySelector('.mp-ico').innerHTML = ICON[i]; panel.querySelector('.mp-bg').innerHTML = ICON[i];
+    panel.querySelector('.mp-title').textContent = r.t;
+    panel.querySelector('.mp-text').textContent = r.d;
+    panel.querySelector('.mp-chips').innerHTML = r.f.map(f => '<span>' + f + '</span>').join('');
+    panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+  };
+  document.documentElement.classList.add('js-mods');
+  show(0);
+})();
+
+/* módulos: a rolagem avança o módulo ativo */
+(function () {
+  const sec = document.getElementById('modulos'), stage = sec && sec.querySelector('.g'), tabs = sec && sec.querySelectorAll('.mod-tabs button');
+  if (!stage || !tabs || tabs.length < 2) return;
+  const mq = window.matchMedia('(min-width:1000px) and (min-height:860px) and (prefers-reduced-motion:no-preference)');
+  const run = document.createElement('div'); run.className = 'mod-run';
+  stage.parentNode.insertBefore(run, stage); run.appendChild(stage);
+  let last = -1;
+  const tick = () => {
+    run.classList.toggle('on', mq.matches);
+    if (!mq.matches) return;
+    const r = run.getBoundingClientRect(), total = r.height - innerHeight;
+    if (total <= 0) return;
+    const i = Math.min(tabs.length - 1, Math.floor(Math.min(.999, Math.max(0, -r.top / total)) * tabs.length));
+    if (i !== last) { last = i; tabs[i].click(); }
+  };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+})();
