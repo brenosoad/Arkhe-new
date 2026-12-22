@@ -160,3 +160,41 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     v.style.setProperty('--mx', '50%'); v.style.setProperty('--my', '30%');
   });
 })();
+
+/* ferramentas: a câmera desce pelo iceberg junto com a rolagem */
+(function () {
+  const fig = document.querySelector('#ferramentas .berg svg'), list = document.getElementById('tools');
+  if (!fig || !list) return;
+  const rows = [...list.querySelectorAll('.tool')], dots = [...document.querySelectorAll('#bergDots circle')];
+  const W = 400, H = 380, MAX = 520 - H, wide = matchMedia('(min-width: 1100px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, target = 0, raf = 0, manualAt = 0;
+  const apply = () => fig.setAttribute('viewBox', wide.matches ? `0 ${cur.toFixed(1)} ${W} ${H}` : '0 0 400 520');
+  const setActive = i => {
+    rows.forEach((r, n) => r.classList.toggle('on', n === i));
+    dots.forEach((d, n) => d.classList.toggle('on', n === i));
+  };
+  const tick = () => {
+    cur += (target - cur) * (reduce ? 1 : 0.1);
+    if (Math.abs(target - cur) < 0.2) cur = target;
+    apply();
+    raf = cur === target ? 0 : requestAnimationFrame(tick);
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const onScroll = () => {
+    if (!wide.matches || Date.now() - manualAt < 1400) return;
+    const r = list.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight * 0.45 - r.top) / r.height));
+    target = p * MAX;
+    setActive(Math.min(rows.length - 1, Math.floor(p * rows.length)));
+    go();
+  };
+  rows.forEach((row, i) => row.addEventListener('click', () => {
+    manualAt = Date.now();
+    target = Math.max(0, Math.min(MAX, +dots[i].getAttribute('cy') - H / 2));
+    setActive(i); go();
+  }));
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { apply(); onScroll(); });
+  apply(); onScroll();
+})();
