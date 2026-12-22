@@ -199,3 +199,22 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   document.documentElement.classList.add('js-tools');
   show(0);
 })();
+
+/* ferramentas: ao rolar a página, o número ativo desce junto */
+(function () {
+  const grid = document.querySelector('#ferramentas .tools-grid'), pins = document.querySelectorAll('#ferramentas .pin');
+  if (!grid || pins.length < 2) return;
+  const mq = window.matchMedia('(min-width:1100px) and (prefers-reduced-motion:no-preference)');
+  const run = document.createElement('div'); run.className = 'tools-run';
+  grid.parentNode.insertBefore(run, grid); run.appendChild(grid);
+  let last = -1;
+  const tick = () => {
+    if (!mq.matches) { run.classList.remove('on'); return; }
+    run.classList.add('on');
+    const r = run.getBoundingClientRect(), total = r.height - innerHeight;
+    if (total <= 0) return;
+    const p = Math.min(.999, Math.max(0, -r.top / total)), i = Math.floor(p * pins.length);
+    if (r.top <= 0 && r.bottom >= innerHeight && i !== last) { last = i; pins[i].click(); }
+  };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+})();
